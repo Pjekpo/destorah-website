@@ -1,36 +1,83 @@
-import Image from "next/image"
-import { getProducts } from "@/lib/products"
-import { formatCurrency } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { ShoppingCart, Plus } from "lucide-react"
+"use client";
+import Image from "next/image";
+import { useState } from "react";
+import { formatCurrency } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { ShoppingCart, Check } from "lucide-react";
 
-export default async function ProductGrid() {
-  const products = await getProducts()
-
-  return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-      {products.map((product) => (
-        <div key={product.id} className="border rounded-lg overflow-hidden bg-white">
-          <div className="relative aspect-square">
-            <Image src={product.imageUrl || "/placeholder.svg"} alt={product.name} fill className="object-cover" />
-            <Button size="sm" variant="ghost" className="absolute top-2 right-2 h-8 w-8 rounded-full p-0">
-              <Plus className="h-4 w-4" />
-              <span className="sr-only">Add to cart</span>
-            </Button>
-          </div>
-          <div className="p-3">
-            <h3 className="font-medium text-sm truncate">{product.name}</h3>
-            <div className="flex items-center justify-between mt-2">
-              <span className="font-bold text-green-600">{formatCurrency(product.price)}</span>
-              <Button size="sm" className="h-8 bg-green-600 hover:bg-green-700">
-                <ShoppingCart className="h-4 w-4 mr-1" />
-                Add
-              </Button>
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-  )
+interface Product {
+  id: number;
+  name: string;
+  imageUrl: string;
+  amount?: string;
+  price: number;
 }
 
+interface ProductGridProps {
+  products: Product[];
+}
+
+export default function ProductGrid({ products }: ProductGridProps) {
+  return (
+    <div className="flex flex-wrap sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 responsive gap-6">
+      {products.map((product) => (
+        <ProductCard key={product.id} product={product} />
+      ))}
+    </div>
+  );
+}
+
+
+function ProductCard({ product }: { product: Product }) {
+  const [addedToCart, setAddedToCart] = useState(false);
+  const [showText, setShowText] = useState(false);
+
+  const handleAddToCart = () => {
+    setShowText(true);
+    setAddedToCart(true);
+    setTimeout(() => setShowText(false), 3000); // Show text for 3 seconds
+    setTimeout(() => setAddedToCart(false), 5000); // Reset after 5 seconds
+  };
+
+  return (
+    <div className="flex w-full h-full aspect-square border rounded-lg overflow-hidden bg-[#CCCCCC]">
+      <div className="relative aspect-square">
+        <Image
+          src={product.imageUrl || "/placeholder.svg"}
+          alt={product.name}
+          fill
+          className="object-cover"
+        />
+        <Button
+          size="sm"
+          variant="ghost"
+          className={`absolute md:top-2 right-4 top-4 md:left-2 h-8 p-0 transition-all duration-500 ${
+            showText ? "w-auto px-4" : "w-8"
+          }`}
+          onClick={handleAddToCart}
+        >
+          {showText ? (
+            <span className="text-green-600">Added to Cart</span>
+          ) : addedToCart ? (
+            <Check className="h-4 w-4 mr-1 text-green-600" />
+          ) : (
+            <ShoppingCart className="h-4 w-4 mr-1" />
+          )}
+        </Button>
+        <div className="p-3 absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-[#FAFAFA] flex w-[90%] justify-between items-center gap-2 rounded-xl border-[1px] border-[#E6E6E6]">
+          <div className="flex flex-col justify-center items-start">
+            <h3 className="font-normal text-base text-[#262626] truncate">
+              {product.name}
+            </h3>
+            <span className="font-normal text-xs text-[#808080]">
+              {product.amount ? `(${product.amount})` : "(1Kg)"}
+            </span>
+          </div>
+          <span className="font-medium text-lg px-2 py-1 rounded-[5px] bg-[#DAEDCA] text-[#416422]">
+            {formatCurrency(product.price)}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}

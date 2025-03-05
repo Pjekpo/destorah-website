@@ -49,6 +49,7 @@ const mockProducts = [
     id: "1",
     name: "Cassava Flour",
     description: "Premium quality cassava flour",
+    amount: "2kg",
     price: 5000,
     imageUrl: "/placeholder.svg?height=200&width=200",
     categoryId: "our-collections",
@@ -59,6 +60,7 @@ const mockProducts = [
     id: "2",
     name: "Palm Oil",
     description: "Pure red palm oil",
+    amount: "1 Litre",
     price: 4500,
     imageUrl: "/placeholder.svg?height=200&width=200",
     categoryId: "oils-spices",
@@ -69,6 +71,7 @@ const mockProducts = [
     id: "3",
     name: "Cassava Garri",
     description: "Fine white garri",
+    amount: "5 ML",
     price: 3000,
     imageUrl: "/placeholder.svg?height=200&width=200",
     categoryId: "our-collections",
@@ -79,6 +82,7 @@ const mockProducts = [
     id: "4",
     name: "Palm Oil",
     description: "Pure red palm oil",
+    amount: "3 L",
     price: 4500,
     imageUrl: "/placeholder.svg?height=200&width=200",
     categoryId: "oils-spices",
@@ -125,5 +129,5 @@ const mockProducts = [
     stock: 15,
     category: { id: "oils-spices", name: "Oils & Spices" },
   },
-]
+];
 

@@ -15,18 +15,18 @@ export default function CategoryTabs() {
   const [activeCategory, setActiveCategory] = useState("all")
 
   return (
-    <div className="flex overflow-x-auto pb-2 mb-6 gap-2 scrollbar-hide">
+    <div className="flex overflow-x-auto border-y-[1px] py-2 border-y-[#416422] gap-2 scrollbar-hide">
       {categories.map((category) => (
         <Button
           key={category.id}
           variant={activeCategory === category.id ? "default" : "outline"}
-          className="rounded-full whitespace-nowrap"
+          className="whitespace-nowrap"
           onClick={() => setActiveCategory(category.id)}
         >
           {category.name}
         </Button>
       ))}
     </div>
-  )
+  );
 }
 
