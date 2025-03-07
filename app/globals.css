@@ -27,7 +27,7 @@
   }
 
   .color {
-    color: #4164223a;
+    color: #ffd700;
   }
 
   .dark {
@@ -79,4 +79,10 @@
 .animate-button{
   transition: all .4s ease;
   /* width: fit-content; */
+}
+.bg-radial-gradient{
+  background: radial-gradient(ellipse, #e6e6e6ee 50%, #e6e6e600 70%, #e6e6e600 80%, #e6e6e600 90%, #e6e6e600 100%) ;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: scroll;
 }

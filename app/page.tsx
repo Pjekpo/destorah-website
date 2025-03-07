@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <>
       {/* Hero Section */}
-      <section className="px-4 pt-4 sm:px-16 md:px-20 flex justify-center items-center w-full">
+      <section className="px-4 pt-12 sm:px-16 md:px-20 flex justify-center items-center w-full">
         <div className="bg-[#a6d37eec] flex justify-between rounded-2xl items-center w-full h-80 lg:h-96 sm:aspect-[6/3] lg:aspect-[6/2] relative overflow-hidden">
           <Image
             src="/destorah bg-image.png"
@@ -20,7 +20,7 @@ export default function Home() {
             className="z-[-1]"
           />
           <div className="flex flex-col md:w-[90%] gap-2 md:gap-4 pl-4 md:pl-12 ">
-            <span className="text-2xl md:text-3xl lg:text-4xl font-medium lg:w-[40%] text-[#262626]">
+            <span className="text-2xl md:text-3xl lg:text-4xl pr-4 sm:pr-0 font-medium lg:w-[40%] text-[#262626]">
               Taste of Home, Anywhere in the World
             </span>
             <span className="text-base w-[85%] md:text-lg  lg:text-lg lg:w-[50%] font-normal text-[#3B3B3B]">
@@ -47,7 +47,7 @@ export default function Home() {
       </section>
 
       {/* Shop by Category */}
-      <section className="py-4 px-4 sm:py-14 sm:px-14 md:py-20 md:px-20">
+      <section className="py-4 mb-12 px-4 sm:py-14 sm:px-14 md:py-20 md:px-20 relative">
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center gap-4 mb-8 flex-wrap">
             <h2 className=" font-medium text-2xl sm:text-4xl">
@@ -59,20 +59,17 @@ export default function Home() {
           <ProductGridServer />
         </div>
       </section>
-      <section className="px-4 pt-4 sm:px-16 md:px-20 flex flex-col justify-center items-center w-full bg-[#1E2E10] relative overflow-hidden pb-8">
-        <Image
-          src="/Grid lines.png"
-          layout="fill"
-          alt=""
-          objectFit="cover"
-          objectPosition="top"
-        ></Image>
-        <span className="font-medium text-4xl text-[#FAFAFA] self-start w-fit   justify-start text-left flex p-6 mb-8">
+      <section className="px-4 pt-4 sm:px-16 md:px-20 flex flex-col justify-center items-center w-full bg-[#1E2E10] relative overflow-hidden min-h-screen lg:h-[35rem]">
+        <div className="flex w-full h-[1px] bg-[#ffd900d8] absolute top-16  lg:top-[14%]"></div>
+        <div className="flex w-full h-[1px] bg-[#ffd900d8] absolute bottom-16 lg:bottom-[14%]"></div>
+        <div className="flex h-full w-[1px] bg-[#ffd900d8] absolute top-[0%] right-4 sm:right-16 md:right-20"></div>
+        <div className="flex h-full w-[1px] bg-[#ffd900d8] absolute top-[0%] left-4 sm:left-16 md:left-20"></div>
+        <span className="font-medium text-2xl sm:text-4xl text-[#FAFAFA] self-start w-fit justify-start absolute top-0 left-[7%] text-left flex p-6 mb-8">
           How Does it Work?
         </span>
-        <div className="flex justify-center gap-2 items-center flex-wrap min-h-96">
-          <div className="relative flex overflow-hidden justify-center items-center aspect-square h-96">
-            <span className="flex justify-center items-center aspect-square">
+        <div className="flex sm:px-0 justify-center gap-2 items-center flex-wrap min-h-96">
+          <div className="relative flex overflow-hidden justify-center items-center aspect-square w-full sm:w-auto h-64 sm:h-96">
+            <span className="flex justify-center items-center aspect-square w-full h-full">
               <Image
                 alt=""
                 src={"/bg rubber oil.png"}
@@ -82,7 +79,7 @@ export default function Home() {
               ></Image>
             </span>
 
-            <div className="flex absolute bottom-0 left-0 justify-center items-center aspect-square h-[80%]">
+            <div className="flex absolute bottom-0 left-0 justify-center items-center aspect-square w-[80%] h-[80%]">
               <Image
                 alt=""
                 src={"/dried_shrimp_three 1.png"}
@@ -92,26 +89,40 @@ export default function Home() {
               ></Image>
             </div>
           </div>
-          <div className="relative flex justify-center items-center aspect-square h-96">
+          <div className="relative flex justify-center items-center aspect-square w-full sm:w-auto h-64 sm:h-96">
             <Image
               alt=""
               src={"/frame 125.png"}
               layout="fill"
               objectFit="contain"
               objectPosition="center"
+              quality={100} // Increase the picture quality
             ></Image>
           </div>
         </div>
       </section>
-      <section className="flex justify-center items-center h-80">
-        <Image alt=""
-          src="/farm freshness.png"
-          layout="responsive"
-          objectFit="cover"
-          objectPosition="center"
-          width={500}
-          height={500}
-        ></Image>
+      <section className="flex justify-center items-center relative">
+        <div className="absolute inset-0 z-[-1]">
+          <Image
+            alt=""
+            src="/farm freshness.png"
+            layout="fill"
+            objectFit="cover"
+            objectPosition="center"
+          />
+        </div>
+        <div className="flex flex-col justify-center items-center text-center min-h-80 w-full md:w-[80%] bg-radial-gradient relative px-4">
+          <span className="font-medium text-2xl sm:text-4xl text-[#141414]">
+            Get Nigerian Farm Freshness Today!
+          </span>
+          <span className="font-normal text-base sm:text-lg text-[#3B3B3B] mt-4">
+            Farm-fresh food with rich tradition. Delivered to your home,
+            wherever that may be.
+          </span>
+          <button className="bg-[#F5B937] text-[#FAFAFA] text-base font-medium rounded-xl px-6 sm:px-8 py-3 mt-4 flex items-center justify-center w-fit">
+            Shop All Products
+          </button>
+        </div>
       </section>
     </>
   );

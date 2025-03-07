@@ -3,10 +3,15 @@ export interface Category {
   name: string;
 }
 
+export interface Benefits {
+  items: string[];
+}
+
 export interface Product {
   id: string;
   name: string;
-  description: string | null;
+  description: string;
+  benefits: Benefits; 
   amount?: string; // Make amount optional
   price: number;
   imageUrl: string;
