@@ -20,7 +20,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={montserrat.className}>
-        <main className="flex min-h-screen flex-col bg-[#8BC34A]/10 ">
+        <main className="flex min-h-screen flex-col bg-[#8BC34A]/10 overflow-x-hidden ">
           {children}
         </main>
       </body>

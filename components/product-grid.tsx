@@ -6,23 +6,7 @@ import { formatCurrency } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ShoppingCart, Check } from "lucide-react";
 import ProductCard from "./productCard";
-
-interface Category {
-  id: string;
-  name: string;
-}
-
-interface Product {
-  id: string;
-  name: string;
-  description: string | null; // Allow description to be string or null
-  amount?: string; // Make amount optional
-  price: number;
-  imageUrl: string;
-  categoryId: string;
-  stock: number;
-  category: Category;
-}
+import { Product } from "@/types/product"; // Import the Product type
 
 interface ProductGridProps {
   products: Product[];
@@ -34,7 +18,7 @@ export default function ProductGrid({
   showQuantityControls = false,
 }: ProductGridProps) {
   return (
-    <div className="flex flex-wrap sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 responsive gap-6">
+    <div className="flex flex-col sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 responsive gap-6">
       {products.map((product) => (
         <ProductCard
           key={product.id}
