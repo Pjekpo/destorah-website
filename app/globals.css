@@ -103,3 +103,25 @@
   background-position: center;
   background-attachment: scroll;
 }
+.border-b-not-last-child:not(:last-child){
+  border-bottom: 1px solid #E6E6E6;
+
+}
+.tab-active{
+  position: relative;
+
+}
+.tab-active::before{
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 80%;
+  height: 3px;
+  background-color: #F5B937;
+  align-self: center;
+  border: 1px solid #F5B937;
+  border-top-right-radius: 4rem;
+  border-top-left-radius: 4rem;
+}

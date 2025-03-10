@@ -1,16 +1,53 @@
+"use client";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingCart } from "lucide-react";
 import ProductGridServer from "@/components/product-grid-server";
 import CategoryTabs from "@/components/category-tabs";
-import { Button } from "@/components/ui/button";
+import { getProducts } from "@/lib/products";
+import { Product } from "@/types/product";
+import SkeletonProductCard from "@/components/productCardLoader"; // Import the SkeletonProductCard component
 
-export default function Home() {
+
+const HomePage = () => {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<string[]>(["All"]);
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [loading, setLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    async function fetchProducts() {
+      const products = await getProducts();
+      setProducts(products);
+
+      const uniqueCategories = Array.from(
+        new Set(products.map((product) => product.category.name))
+      );
+      setCategories(["All", ...uniqueCategories]);
+
+      setFilteredProducts(products);
+    }
+
+    fetchProducts();
+  }, []);
+
+  const handleCategorySelect = (category: string) => {
+    setSelectedCategory(category);
+    if (category === "All") {
+      setFilteredProducts(products);
+    } else {
+      setFilteredProducts(
+        products.filter((product) => product.category.name === category)
+      );
+    }
+  };
+
   return (
     <>
       {/* Hero Section */}
       <section className="px-4 pt-12 sm:px-16 md:px-20 flex justify-center items-center w-full">
-        <div className="bg-[#a6d37eec] flex justify-between rounded-2xl items-center w-full h-80 lg:h-96 sm:aspect-[6/3] lg:aspect-[6/2] relative overflow-hidden">
+        <div className="bg-[#a6d37eec] flex justify-between rounded-2xl items-center w-full h-[26rem] sm:h-80 lg:h-96 sm:aspect-[6/3] lg:aspect-[6/2] relative overflow-hidden">
           <Image
             src="/destorah bg-image.png"
             alt=""
@@ -20,16 +57,18 @@ export default function Home() {
             className="z-[-1]"
           />
           <div className="flex flex-col md:w-[90%] gap-2 md:gap-4 pl-4 md:pl-12 ">
-            <span className="text-2xl md:text-3xl lg:text-4xl pr-4 sm:pr-0 font-medium lg:w-[40%] text-[#262626]">
+            <span className="text-2xl text-center sm:text-left md:text-3xl lg:text-4xl pr-4 sm:pr-0 font-medium lg:w-[40%] text-[#262626]">
               Taste of Home, Anywhere in the World
             </span>
-            <span className="text-base w-[85%] md:text-lg  lg:text-lg lg:w-[50%] font-normal text-[#3B3B3B]">
+            <span className="text-base w-[85%] text-center sm:text-left md:text-lg  lg:text-lg lg:w-[50%] font-normal text-[#3B3B3B]">
               Enjoy Authentic Nigerian Food Products, Delivered to Your Doorstep
               – No Matter Where You Are!
             </span>
-            <button className="bg-[#F5B937] text-[#FAFAFA] text-base font-medium rounded-xl px-6 sm:px-8 py-3 mt-4 flex items-center justify-center w-fit">
-              Explore Products
-            </button>
+            <Link href="/categories/all">
+              <button className="bg-[#F5B937] mx-auto sm:mx-0 text-[#FAFAFA] text-base font-medium rounded-xl px-6 sm:px-8 py-3 mt-4 flex items-center justify-center w-fit">
+                Explore Products
+              </button>
+            </Link>
           </div>
           <div className="flex items-center justify-center w-[50%] absolute right-0 bottom-0">
             <Image
@@ -45,18 +84,30 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Shop by Category */}
-      <section className="py-4 mb-12 px-4 sm:py-14 sm:px-14 md:py-20 md:px-20 relative">
-        <div className="container mx-auto px-4">
+      <section className="py-4 mb-12 px-0 w-full flex flex-col sm:py-14 sm:px-14 md:py-20 md:px-20 relative">
+        <div className="container flex w-full flex-col">
           <div className="flex justify-between items-center gap-4 mb-8 flex-wrap">
-            <h2 className=" font-medium text-2xl sm:text-4xl">
+            <h2 className="font-medium text-2xl sm:text-4xl">
               Shop by Category
             </h2>
-            <CategoryTabs />
+            <CategoryTabs
+              categories={categories}
+              selectedCategory={selectedCategory}
+              onSelectCategory={handleCategorySelect}
+              setLoading={setLoading}
+            />
           </div>
 
-          <ProductGridServer />
+          {loading ? (
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              {Array.from({ length: 8 }).map((_, index) => (
+                <SkeletonProductCard key={index} detailedView={false} />
+              ))}
+            </div>
+          ) : (
+            <ProductGridServer products={filteredProducts} />
+          )}
         </div>
       </section>
       <section className="px-4 pt-4 sm:px-16 md:px-20 flex flex-col justify-center items-center w-full bg-[#1E2E10] relative overflow-hidden min-h-screen lg:h-[35rem]">
@@ -111,7 +162,7 @@ export default function Home() {
             objectPosition="center"
           />
         </div>
-        <div className="flex flex-col justify-center items-center text-center min-h-80 w-full md:w-[80%] bg-radial-gradient relative px-4">
+        <div className="flex flex-col justify-center items-center text-center h-[25rem] w-[95%] sm:min-h-80 md:w-[80%] bg-radial-gradient relative px-4">
           <span className="font-medium text-2xl sm:text-4xl text-[#141414]">
             Get Nigerian Farm Freshness Today!
           </span>
@@ -119,11 +170,14 @@ export default function Home() {
             Farm-fresh food with rich tradition. Delivered to your home,
             wherever that may be.
           </span>
-          <button className="bg-[#F5B937] text-[#FAFAFA] text-base font-medium rounded-xl px-6 sm:px-8 py-3 mt-4 flex items-center justify-center w-fit">
-            Shop All Products
-          </button>
+          <Link href="/">
+            <button className="bg-[#F5B937] text-[#FAFAFA] text-base font-medium rounded-xl px-6 sm:px-8 py-3 mt-4 flex items-center justify-center w-fit">
+              Shop All Products
+            </button>
+          </Link>
         </div>
       </section>
     </>
   );
-}
+};
+export default HomePage;

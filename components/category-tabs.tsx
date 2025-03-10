@@ -1,32 +1,40 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 
-const categories = [
-  { id: "all", name: "All" },
-  { id: "oils-spices", name: "Oils & Spices" },
-  { id: "our-collections", name: "Our Collections" },
-  { id: "seasonal-products", name: "Seasonal Products" },
-  { id: "vegetables", name: "Vegetables" },
-]
+interface CategoryTabsProps {
+  categories: string[];
+  selectedCategory: string;
+  onSelectCategory: (category: string) => void;
+  setLoading: (loading: boolean) => void;
+}
 
-export default function CategoryTabs() {
-  const [activeCategory, setActiveCategory] = useState("all")
+const CategoryTabs = ({
+  categories,
+  selectedCategory,
+  onSelectCategory,
+  setLoading,
+}: CategoryTabsProps) => {
+  const handleCategoryClick = (category: string) => {
+    setLoading(true);
+    onSelectCategory(category);
+    setTimeout(() => setLoading(false), 3000); // Set loading to false after 3 seconds
+  };
 
   return (
     <div className="flex overflow-x-auto border-y-[1px] py-2 border-y-[#416422] gap-2 scrollbar-hide">
       {categories.map((category) => (
         <Button
-          key={category.id}
-          variant={activeCategory === category.id ? "default" : "outline"}
+          key={category}
+          variant={selectedCategory === category ? "default" : "outline"}
           className="whitespace-nowrap"
-          onClick={() => setActiveCategory(category.id)}
+          onClick={() => handleCategoryClick(category)}
         >
-          {category.name}
+          {category}
         </Button>
       ))}
     </div>
   );
-}
+};
 
+export default CategoryTabs;
