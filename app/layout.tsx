@@ -8,7 +8,7 @@ import { Footer } from "@/components/footer";
 const montserrat = Montserrat({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Destorah Foods - Shop now",
+  title: "Destorah Foods - Shop Foods now!",
   description:
     "Shop authentic African food products delivered straight to your door",
   generator: "v0.dev",
