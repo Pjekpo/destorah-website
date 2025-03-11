@@ -226,7 +226,7 @@ const ProductCard = ({
       {!detailedView && (
         <div className="sm:px-3 sm:py-2 p-1 absolute sm:bottom-4 bottom-2 left-1/2 transform -translate-x-1/2 bg-[#FAFAFA] flex w-[95%] sm:w-[90%] justify-between items-center gap-1 rounded-xl border-[1px] border-[#E6E6E6]">
           <div className="flex flex-col justify-center items-start">
-            <h3 className="font-normal text-xs max-w-14 sm:text-base text-[#262626] truncate">
+            <h3 className="font-normal text-xs max-w-14 sm:max-w-full sm:text-base text-[#262626] truncate">
               {product.name}
             </h3>
             <span className="font-normal text-xs sm:text-xs text-[#808080]">

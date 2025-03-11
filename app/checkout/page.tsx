@@ -1,5 +1,4 @@
 'use client';
-
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { FaTrash } from 'react-icons/fa';
@@ -48,7 +47,7 @@ const CheckoutPage: React.FC = () => {
   };
 
   return (
-    <div className="container flex flex-col justify-start items-center mx-auto px-4 md:px-20 fixed w-screen lg:w-[98.87vw] xl:w-screen 2xl:w-full h-full top-0 left-0 right-0 z-[1000000] bg-[#fdfdfd] overflow-y-scroll">
+    <div className="container flex flex-col justify-start items-center mx-auto px-4 md:px-20 fixed w-screen lg:w-[98.87vw] xl:w-screen 2xl:w-full h-full top-0 left-0 right-0 z-[1000000] bg-[#fdfdfd] overflow-y-scroll pb-8">
       <div className="flex justify-between w-full items-center h-20 md:h-[6rem] border-b border-[#CCCCCC]">
         <div className="font-medium text-lg md:text-2xl text-[#3B3B3B] flex justify-between items-center h-20 md:h-[6rem]">
           Your Cart
@@ -81,7 +80,7 @@ const CheckoutPage: React.FC = () => {
         </div>
       ) : (
         <>
-          <div className="flex flex-wrap relative justify-start items-center gap-4 mt-4">
+          <div className="flex flex-wrap relative justify-start items-center gap-4 mt-4 pb-36 sm:pb-0">
             {cartItems.map((item) => (
               <div
                 key={item.id}
