@@ -55,7 +55,6 @@ export default function Home() {
             </h2>
             <CategoryTabs />
           </div>
-
           <ProductGridServer />
         </div>
       </section>
