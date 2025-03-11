@@ -18,12 +18,14 @@ export default function ProductGrid({
   showQuantityControls = false,
 }: ProductGridProps) {
   return (
-    <div className="flex flex-col sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 responsive gap-6">
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 responsive gap-3 sm:gap-6">
       {products.map((product) => (
         <ProductCard
           key={product.id}
           product={product}
           showQuantityControls={showQuantityControls}
+          detailedView={false}
+          selectedTab=""
         />
       ))}
     </div>

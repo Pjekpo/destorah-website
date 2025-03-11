@@ -1,20 +1,22 @@
-import { notFound } from "next/navigation";
 import { getProductById, getProducts } from "@/lib/products";
 import Link from "next/link";
-import ProductCard from "@/components/productCard";
 import Image from "next/image";
+import TabsComponent from "@/components/TabsComponent";
 
-interface ProductPageProps {
-  params: {
-    id: string;
-  };
-}
 
-export default async function ProductPage({ params }: ProductPageProps) {
+
+
+export default async function ProductPage({
+  params,
+}: {
+  params: { id: string };
+}) {
   const product = await getProductById(params.id);
 
   if (!product) {
-    notFound();
+    return {
+      notFound: true,
+    };
   }
 
   const allProducts = await getProducts();
@@ -35,40 +37,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <span>Our Products</span>
       </Link>
 
-      <div className="flex justify-start items-center gap-9 p-2 h-12 border-b-[1px] mb-6  border-[#CCCCCC] overflow-x-auto border-y-[1px] py-2  scrollbar-hide">
-        <button className="whitespace-nowrap">Description</button>
-        <button className="whitespace-nowrap">Reviews</button>
-        <button className="whitespace-nowrap">Shipping and Delivery</button>
-      </div>
+      <TabsComponent product={product} randomProducts={randomProducts} />
 
-      <div className="flex flex-wrap md:flex-nowrap w-full gap-6 justify-start items-start">
-        <ProductCard
-          product={product}
-          showQuantityControls={true}
-          detailedView={true}
-        />
-      </div>
-      <span className="mt-20 py-6 font-medium text-2xl text-[#262626]">
-        Shop Other Products
-      </span>
-      <div className="flex w-full flex-col sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 responsive gap-6">
-        {randomProducts.map((randomProduct) => (
-          <ProductCard
-            key={randomProduct.id}
-            product={randomProduct}
-            showQuantityControls={false}
-            detailedView={false}
-          />
-        ))}
-      </div>
+      
     </div>
   );
-}
-
-export async function generateStaticParams() {
-  const products = await getProducts();
-
-  return products.map((product) => ({
-    id: product.id.toString(),
-  }));
 }
