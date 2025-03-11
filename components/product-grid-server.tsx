@@ -1,13 +1,24 @@
-import { getProducts } from "@/lib/products";
-import ProductGrid from "./product-grid";
+import ProductCard from "./productCard";
 import { Product } from "@/types/product";
 
-export default async function ProductGridServer() {
-  let products: Product[] = await getProducts();
-  products = products.map((product) => ({
-    ...product,
-    amount: product.amount ? product.amount : "",
-  }));
-
-  return <ProductGrid products={products} />;
+interface ProductGridServerProps {
+  products: Product[];
 }
+
+const ProductGridServer = ({ products }: ProductGridServerProps) => {
+  return (
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 responsive gap-3 sm:gap-6">
+      {products.map((product) => (
+        <ProductCard
+          key={product.id}
+          product={product}
+          showQuantityControls={false}
+          detailedView={false}
+          selectedTab=""
+        />
+      ))}
+    </div>
+  );
+};
+
+export default ProductGridServer;

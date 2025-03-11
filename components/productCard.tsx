@@ -1,32 +1,60 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react"; // Import useEffect
 import { formatCurrency } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ShoppingCart, Check } from "lucide-react";
-import { Product } from "@/types/product";
+import { Product, Review } from "@/types/product";
+import ReviewStars from "./reviewStars";
+import SkeletonProductCard from "@/components/productCardLoader";
 
 interface ProductCardProps {
   product: Product;
-  showQuantityControls?: boolean;
-  detailedView?: boolean;
+  showQuantityControls: boolean;
+  detailedView: boolean;
+  selectedTab: string;
 }
 
-export default function ProductCard({ product, showQuantityControls = false, detailedView = false }: ProductCardProps) {
+const ProductCard = ({
+  product,
+  showQuantityControls,
+  detailedView,
+  selectedTab,
+}: ProductCardProps) => {
   const [addedToCart, setAddedToCart] = useState(false);
   const [showText, setShowText] = useState(false);
   const [quantity, setQuantity] = useState(1);
+    const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Retrieve cart items from localStorage
+    const cartData = localStorage.getItem("cartItem");
+    const cart: any[] = cartData ? JSON.parse(cartData) : [];
+    const isProductInCart = cart.some(
+      (item: { id: string }) => item.id === product.id
+    );
+    setAddedToCart(isProductInCart);
+    setLoading(false);
+  }, [product.id]);
 
   const handleAddToCart = () => {
     setShowText(true);
     setAddedToCart(true);
     setTimeout(() => setShowText(false), 3000); // Show text for 3 seconds
-    setTimeout(() => setAddedToCart(false), 5000); // Reset after 5 seconds
+
+    // Add item to cart in localStorage
+    const cartData = localStorage.getItem("cartItem");
+    const cart: any[] = cartData ? JSON.parse(cartData) : [];
+    const updatedCart = [...cart, { ...product, quantity }];
+    // localStorage.setItem("cartItem", JSON.stringify(updatedCart));
+    // After modifying the cart
+    localStorage.setItem("cartItem", JSON.stringify(updatedCart));
+    window.dispatchEvent(new Event("storage"));
   };
 
   const handleBuyNow = () => {
-    // Implement the buy now functionality
+    //buy now functionality
   };
 
   const incrementQuantity = () => {
@@ -38,6 +66,10 @@ export default function ProductCard({ product, showQuantityControls = false, det
       setQuantity(quantity - 1);
     }
   };
+  if (loading) {
+    return <SkeletonProductCard detailedView={detailedView } />;
+  }
+
 
   const cardContent = (
     <>
@@ -68,7 +100,7 @@ export default function ProductCard({ product, showQuantityControls = false, det
             }}
           >
             {showText ? (
-              <span className="text-[#416422]">Added to Cart</span>
+              <span className="text-[#416422] text-xs sm:text-sm">Added to Cart</span>
             ) : addedToCart ? (
               <Check className="h-4 w-4 mr-1 text-[#416422]" />
             ) : (
@@ -79,24 +111,12 @@ export default function ProductCard({ product, showQuantityControls = false, det
       </div>
 
       <div className="px-3 py-2 w-full md:w-1/2 flex flex-col justify-between items-start gap-2">
-        {detailedView ? (
+        {detailedView && (
           <>
             <h2 className="font-normal text-2xl text-[#262626]">{`${product.name} (${product.amount})`}</h2>
             <h2 className="font-medium text-4xl text-[#416422]">
               {formatCurrency(product.price)}
             </h2>
-          </>
-        ) : (
-          <>
-            <h3 className={`"font-normal text-base text-[#262626] truncate"`}>
-              {product.name}
-            </h3>
-            <span className="font-normal text-xs text-[#808080]">
-              {product.amount ? `(${product.amount})` : "(1Kg)"}
-            </span>
-            <span className="font-medium text-lg px-2 py-1 rounded-[5px] bg-[#DAEDCA] text-[#416422]">
-              {formatCurrency(product.price)}
-            </span>
           </>
         )}
         {detailedView && (
@@ -117,7 +137,7 @@ export default function ProductCard({ product, showQuantityControls = false, det
           </>
         )}
         {showQuantityControls && (
-          <div className="flex flex-col items-start gap-4 pt-4">
+          <div className="flex flex-col items-start w-full gap-4 pt-4">
             <div className="flex items-center gap-0 rounded-sm border border-[#CCCCCC] pt-0">
               <button
                 className="bg-[#F2F2F2] border-r border-[#CCCCCC] text-[#3B3B3B] text-base font-medium px-4 py-2"
@@ -143,23 +163,23 @@ export default function ProductCard({ product, showQuantityControls = false, det
             </div>
             {detailedView && (
               <>
-                <div className="flex gap-4 mt-4">
-                  <button
-                    className={`bg-[#E6E6E6] text-[#808080] text-base font-medium rounded-xl px-6 sm:px-8 py-3 max-w-40 flex justify-center items-center transition-all duration-300 ${
+                <div className="flex w-full gap-4 mt-4">
+                  <span
+                    className={`bg-[#E6E6E6] text-[#808080] text-base font-medium rounded-xl w-full py-3 flex justify-center items-center transition-all duration-300 ${
                       addedToCart ? "add-to-cart-animation" : ""
                     }`}
                     onClick={handleAddToCart}
                   >
                     {addedToCart ? "Added to Cart" : "Add to Cart"}
-                  </button>
-                  <button
-                    className="bg-[#F5B937] text-[#FAFAFA] text-base font-medium rounded-xl px-6 sm:px-8 py-3 max-w-40 flex justify-center items-center"
+                  </span>
+                  <span
+                    className="bg-[#F5B937] text-[#FAFAFA] text-base font-medium rounded-xl w-full py-3 flex justify-center items-center"
                     onClick={handleBuyNow}
                   >
                     Buy Now
-                  </button>
+                  </span>
                 </div>
-                <div className="flex  mt-6">Share Product</div>
+                <div className="flex mt-6">Share Product</div>
                 <div className="flex gap-6 mt-4">
                   <Link href={"/"} className="relative h-4 w-4">
                     <Image
@@ -204,16 +224,16 @@ export default function ProductCard({ product, showQuantityControls = false, det
         )}
       </div>
       {!detailedView && (
-        <div className="px-3 py-2 absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-[#FAFAFA] flex w-[90%] justify-between items-center gap-2 rounded-xl border-[1px] border-[#E6E6E6]">
+        <div className="sm:px-3 sm:py-2 p-1 absolute sm:bottom-4 bottom-2 left-1/2 transform -translate-x-1/2 bg-[#FAFAFA] flex w-[95%] sm:w-[90%] justify-between items-center gap-1 rounded-xl border-[1px] border-[#E6E6E6]">
           <div className="flex flex-col justify-center items-start">
-            <h3 className="font-normal text-base text-[#262626] truncate">
+            <h3 className="font-normal text-xs max-w-14 sm:max-w-full sm:text-base text-[#262626] truncate">
               {product.name}
             </h3>
-            <span className="font-normal text-xs text-[#808080]">
+            <span className="font-normal text-xs sm:text-xs text-[#808080]">
               {product.amount ? `(${product.amount})` : "(1Kg)"}
             </span>
           </div>
-          <span className="font-medium text-lg px-2 py-1 rounded-[5px] bg-[#DAEDCA] text-[#416422]">
+          <span className="font-medium text-xs sm:text-lg px-2 py-1 rounded-[5px] bg-[#DAEDCA] text-[#416422]">
             {formatCurrency(product.price)}
           </span>
         </div>
@@ -221,17 +241,95 @@ export default function ProductCard({ product, showQuantityControls = false, det
     </>
   );
 
-  return detailedView ? (
-    <div className="flex justify-start items-start gap-6 flex-wrap md:flex-nowrap w-full">
-      {cardContent}
-    </div>
-  ) : (
-    <Link href={`/products/${product.id}`}>
-      <div
-        className={`flex border-[1px] border-[#CCCCCC] rounded-lg relative overflow-hidden bg-[#cccccc59] cursor-pointer aspect-square`}
+  if (!detailedView && !showQuantityControls) {
+    return (
+      <Link
+        href={`/products/${product.id}`}
+        className="aspect-square border-[1px] w-full border-[#CCCCCC] rounded-lg relative overflow-hidden bg-[#cccccc59]"
       >
         {cardContent}
+      </Link>
+    );
+  }
+
+  if (detailedView && showQuantityControls && selectedTab === "Description") {
+    return (
+      <div className="flex w-full justify-start items-start gap-8 flex-wrap md:flex-nowrap">
+        {cardContent}
       </div>
-    </Link>
-  );
-}
+    );
+  }
+  if (detailedView && showQuantityControls && selectedTab === "Reviews") {
+    return <ReviewsComponent reviews={product.reviews} />;
+  }
+  if (
+    detailedView &&
+    showQuantityControls &&
+    selectedTab === "Shipping and Delivery"
+  ) {
+    return <ShippingAndDeliveryComponent />;
+  }
+};
+
+// ReviewsComponent
+const ReviewsComponent = ({ reviews }: { reviews: Review[] }) => (
+  <div className="flex flex-col w-full md:w-1/2 justify-start items-start bg-[#FFFFFF] rounded-xl border p-4 border-[#E6E6E6] relative -top-6">
+    {reviews ? (
+      reviews.map((review, index) => (
+        <div
+          className="border-b-not-last-child gap-3 flex w-full justify-start items-start p-3"
+          key={index}
+        >
+          <p className="bg-[#DAEDCA] border rounded-full border-[#A6D37E] h-12 w-12 flex items-center justify-center">
+            {review.reviewer.charAt(0)}
+          </p>
+          <div>
+            <p className="text-base font-medium text-[#3B3B3B]">
+              {review.reviewer}
+            </p>
+            <p className="text-[15px] font-normal text-[#545454]">
+              {review.review}
+            </p>
+            
+            <div className="flex justify-start md:w-1/2 items-center gap-1">
+            <ReviewStars rating={review.rating} />
+            </div>
+            
+          </div>
+        </div>
+      ))
+
+    ): (<div className='flex justify-center items-center h-24'>No reviews yet</div>)}
+  </div>
+);
+
+// ShippingAndDeliveryComponent
+
+const ShippingAndDeliveryComponent = () => (
+  <div className="flex flex-col justify-start items-start relative w-full md:w-1/2 -top-6 text-[#545454] font-normal text-base">
+    <p className="mb-4">
+      Your order would be processed withing 24 working hours
+    </p>
+    <ul className="list-disc pl-6">
+      <li>
+        For prescription/change of lens, consider additional 1-3 working days
+      </li>
+      <li>Delivery times:</li>
+      <ul className="list-disc pl-6">
+        <li>Standard delivery: 1-3 working days</li>
+
+        <li>Within Akwa Ibom: 1-2 working days</li>
+        <li>Outside of Akwa Ibom: 2-5 working days</li>
+        <li>Rest of the world: 3-7 working days</li>
+      </ul>
+      <li>
+        We offer a simple 3 days exchange policy from the delivery date. If you
+        wish to return or exhange an item, please follow the instructions in
+        this Link
+      </li>
+    </ul>
+  </div>
+);
+
+
+export default ProductCard;
