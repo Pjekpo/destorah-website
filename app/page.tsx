@@ -7,6 +7,7 @@ import CategoryTabs from "@/components/category-tabs";
 import { getProducts } from "@/lib/products";
 import { Product } from "@/types/product";
 import SkeletonProductCard from "@/components/productCardLoader"; // Import the SkeletonProductCard component
+import {motion} from 'framer-motion';
 
 
 const HomePage = () => {
@@ -44,7 +45,12 @@ const HomePage = () => {
   };
 
   return (
-    <>
+    <motion.div
+    initial={{ opacity: 0 }}
+    whileInView={{ opacity: 1 }}
+    transition={{ duration: 0.5 }}
+
+    >
       {/* Hero Section */}
       <section className="px-4 pt-12 sm:px-16 md:px-20 flex justify-center items-center w-full">
         <div className="bg-[#a6d37eec] flex justify-between rounded-2xl items-center w-full h-[26rem] sm:h-80 lg:h-96 sm:aspect-[6/3] lg:aspect-[6/2] relative overflow-hidden">
@@ -177,7 +183,7 @@ const HomePage = () => {
           </Link>
         </div>
       </section>
-    </>
+    </motion.div>
   );
 };
 export default HomePage;
