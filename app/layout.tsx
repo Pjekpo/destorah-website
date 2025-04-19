@@ -22,6 +22,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <link
+          rel="apple-touch-icon"
+          sizes="180x180"
+          href="/apple-touch-icon.png"
+        />
         <link rel="icon" href="/favicon.ico" />
 
         <link
@@ -36,8 +41,11 @@ export default function RootLayout({
           sizes="16x16"
           href="/android-chrome-192x192.png"
         />
+        <link rel="manifest" href="/site.webmanifest" />
       </head>
-      <body className={`${montserrat.className} relative overflow-x-hidden overflow-y-scroll`}>
+      <body
+        className={`${montserrat.className} relative overflow-x-hidden overflow-y-scroll`}
+      >
         <NavBar />
         <main className="flex pt-20 min-h-screen flex-col bg-[#8BC34A]/10 overflow-x-hidden overflow-y-scroll">
           {children}

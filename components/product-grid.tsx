@@ -1,10 +1,4 @@
 "use client";
-import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
-import { formatCurrency } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { ShoppingCart, Check } from "lucide-react";
 import ProductCard from "./productCard";
 import { Product } from "@/types/product"; // Import the Product type
 

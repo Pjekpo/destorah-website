@@ -22,7 +22,7 @@ const CategoryTabs = ({
   };
 
   return (
-    <div className="flex overflow-x-auto border-y-[1px] py-2 border-y-[#416422] gap-2 scrollbar-hide">
+    <div className="flex w-full overflow-x-auto border-y-[1px] py-2 border-y-[#416422] gap-2 scrollbar-hide">
       {categories.map((category) => (
         <Button
           key={category}

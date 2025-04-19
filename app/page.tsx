@@ -93,7 +93,7 @@ const HomePage = () => {
       {/* Shop by Category */}
       <section className="py-4 mb-12 px-0 w-full flex flex-col sm:py-14 sm:px-14 md:py-20 md:px-20 relative">
         <div className="container flex w-full flex-col">
-          <div className="flex justify-between items-center gap-4 mb-8 flex-wrap">
+          <div className="flex justify-between items-center gap-4 mb-8 flex-wrap w-full">
             <h2 className="font-medium text-2xl sm:text-4xl">
               Shop by Category
             </h2>
@@ -149,11 +149,11 @@ const HomePage = () => {
           <div className="relative flex justify-center items-center aspect-square w-full sm:w-auto h-64 sm:h-96">
             <Image
               alt=""
-              src={"/frame 125.png"}
+              src={"/Frame 125.svg"}
               layout="fill"
               objectFit="contain"
               objectPosition="center"
-              quality={100} // Increase the picture quality
+              // quality={100} // Increase the picture quality
             ></Image>
           </div>
         </div>
