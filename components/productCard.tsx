@@ -349,7 +349,7 @@ const ReviewsComponent = ({ reviews }: { reviews: Review[] }) => (
         action="
       "
         method="post"
-        className="flex flex-col w-full justify-start items-start"
+        className="flex flex-col gap-4 w-full justify-start items-start"
       >
         <input
           type="email"
