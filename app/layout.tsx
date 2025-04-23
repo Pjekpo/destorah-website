@@ -2,7 +2,6 @@ import type React from "react";
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import "./globals.css";
-import { NavBar } from "@/components/header";
 import { Footer } from "@/components/footer";
 
 const montserrat = Montserrat({ subsets: ["latin"] });
@@ -44,13 +43,12 @@ export default function RootLayout({
         <link rel="manifest" href="/site.webmanifest" />
       </head>
       <body
-        className={`${montserrat.className} relative overflow-x-hidden overflow-y-scroll`}
+        className={`${montserrat.className} relative overflow-x-hidden overflow-y-scroll min-h-screen flex-col bg-[#8BC34A]/10 `}
       >
-        <NavBar />
-        <main className="flex pt-20 min-h-screen flex-col bg-[#8BC34A]/10 overflow-x-hidden overflow-y-scroll">
+
           {children}
-        </main>
-        <Footer trial={true} />
+        
+        <Footer />
       </body>
     </html>
   );

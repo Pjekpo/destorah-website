@@ -10,6 +10,8 @@ import SkeletonProductCard from "@/components/productCardLoader";
 import { motion, AnimatePresence } from 'framer-motion';
 import ShippingAndDeliveryComponent from "./shippingAndDelivery";
 import ReviewsComponent from "./reviews";
+import { useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 
 interface ProductCardProps {
   product: Product;
@@ -25,6 +27,8 @@ function ProductCard({
   detailedView,
   selectedTab,
 }: ProductCardProps) {
+  const router = useRouter();
+  const pathName = usePathname();
   const [addedToCart, setAddedToCart] = useState(false);
   const [showText, setShowText] = useState(false);
   const [quantity, setQuantity] = useState(1);

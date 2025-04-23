@@ -1,7 +1,9 @@
 "use client";
 import { useState } from "react";
 import ProductCard from "@/components/productCard";
-import { Product, Review } from "@/types/product";
+import { Product } from "@/types/product";
+import { useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 
 interface TabsComponentProps {
   product: Product;
@@ -11,6 +13,8 @@ interface TabsComponentProps {
 
 
 const TabsComponent = ({ product, randomProducts }: TabsComponentProps) => {
+  const router = useRouter();
+  const pathName = usePathname();
   const [selectedTab, setSelectedTab] = useState<string>("Description");
 
   return (

@@ -7,7 +7,7 @@ interface footerprops {
   trial: Boolean;
 }
 
-export const Footer = ({ trial }: footerprops) => {
+export const Footer = () => {
   return (
     <footer
       className={`w-[100%] flex flex-col md:items-start md:flex-row md:justify-between md:px-20 h-fit pt-16 md:pb-20 md:pt-10 bg-[#6A6967] relative`}
