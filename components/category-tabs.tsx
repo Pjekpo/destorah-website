@@ -1,8 +1,8 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-// import { useState } from "react";
-
+import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 interface CategoryTabsProps {
   categories: string[];
   selectedCategory: string;
@@ -21,15 +21,24 @@ function CategoryTabs ({
     onSelectCategory(category); // Call the parent function to update the selected category
     setTimeout(() => setLoading(false), 1500); // Set loading to false after 3 seconds
   };
+  const searchParams = useSearchParams();
+  const categoryParam = searchParams.get("categories") || "All"; // Get the selected category from the URL or default to "All"
+  const decodedCategoryParam = decodeURIComponent(categoryParam); // Decode the category parameter from the URL
+  const [selectedCat, setSelectedCat] = useState<string>(decodedCategoryParam || "All"); 
 
   return (
-    <div className="flex w-full overflow-x-auto border-y-[1px] py-2 border-y-[#416422] gap-2 scrollbar-hide">
+    <div className="flex w-full lg:w-[60%] overflow-x-auto border-y-[1px] py-2 border-y-[#416422] gap-2 scrollbar-hide">
       {categories.map((category) => (
         <Button
           key={category}
-          variant={selectedCategory === category ? "default" : "outline"}
+          variant={selectedCat === category ? "default" : "outline"}
           className="whitespace-nowrap"
-          onClick={() => handleCategoryClick(category)}
+          onClick={() => {
+            handleCategoryClick(category);
+            setSelectedCat(category);
+          }}
+
+          
         >
           {category}
         </Button>

@@ -109,7 +109,7 @@ const HomePage = () => {
         {/* Shop by Category */}
         <section className="py-4 mb-12 px-0 w-full flex flex-col sm:py-14 sm:px-14 md:py-20 md:px-20 relative">
           <div className="container flex w-full flex-col">
-            <div className="flex justify-between items-center gap-4 mb-8 flex-wrap w-full">
+            <div className="flex justify-between items-center gap-4 mb-8 flex-wrap lg:flex-nowrap w-full">
               <h2 className="font-medium text-2xl sm:text-4xl">
                 Shop by Category
               </h2>
