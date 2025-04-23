@@ -8,10 +8,15 @@ import CategoryTabs from "@/components/category-tabs";
 import { getProducts } from "@/lib/products";
 import { Product } from "@/types/product";
 import SkeletonProductCard from "@/components/productCardLoader"; // Import the SkeletonProductCard component
-import {motion} from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 
 
 const HomePage = () => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
   const [products, setProducts] = useState<Product[]>([]);
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<string[]>(["All"]);
@@ -35,7 +40,15 @@ const HomePage = () => {
   }, []);
 
   const handleCategorySelect = (category: string) => {
-    setSelectedCategory(category);
+   router.push(`/?categories=${encodeURIComponent(category)}`, undefined, {
+     shallow: true,
+   });// Update the URL with the selected category
+    setLoading(true); // Set loading to true when a category is selected
+    const categoryParam = searchParams.get("categories") || "All"; // Get the selected category from the URL or default to "All"
+    const decodedCategoryParam = decodeURIComponent(categoryParam); // Decode the category parameter from the URL
+    setSelectedCategory(decodedCategoryParam);
+    console.log("Selected category:", decodedCategoryParam); // Log the selected category
+    // Update the selected category state
     if (category === "All") {
       setFilteredProducts(products);
     } else {

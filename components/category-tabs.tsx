@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+// import { useState } from "react";
 
 interface CategoryTabsProps {
   categories: string[];
@@ -9,16 +10,16 @@ interface CategoryTabsProps {
   setLoading: (loading: boolean) => void;
 }
 
-const CategoryTabs = ({
+function CategoryTabs ({
   categories,
   selectedCategory,
   onSelectCategory,
   setLoading,
-}: CategoryTabsProps) => {
+}: CategoryTabsProps) {
   const handleCategoryClick = (category: string) => {
     setLoading(true);
-    onSelectCategory(category);
-    setTimeout(() => setLoading(false), 3000); // Set loading to false after 3 seconds
+    onSelectCategory(category); // Call the parent function to update the selected category
+    setTimeout(() => setLoading(false), 1500); // Set loading to false after 3 seconds
   };
 
   return (
