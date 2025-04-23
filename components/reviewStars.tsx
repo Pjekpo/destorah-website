@@ -12,6 +12,7 @@ function ReviewStars({ rating }: ReviewStarsProps) {
           width={16}
           height={16}
           objectPosition="center"
+          priority
         ></Image>
       </span>
     );
@@ -23,6 +24,7 @@ function ReviewStars({ rating }: ReviewStarsProps) {
           width={16}
           height={16}
           objectPosition="center"
+          priority
         ></Image>
       </span>
     );
@@ -34,6 +36,7 @@ function ReviewStars({ rating }: ReviewStarsProps) {
           height={16}
           width={16}
           objectPosition="center"
+          priority
         ></Image>
       </span>
     );

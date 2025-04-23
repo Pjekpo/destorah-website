@@ -26,7 +26,7 @@ export default async function ProductPage({
     .slice(0, 4); // Select the first four products
 
   return (
-    <div className="pt-12 pb-80 sm:px-16 md:px-20 container flex justify-start items-start flex-col mx-auto px-4">
+    <div className="pt-12 pb-40 sm:px-16 md:px-20 container flex justify-start items-start flex-col mx-auto px-4">
       <Link
         href="/"
         className="relative flex justify-center items-center  bg-[#F2F2F2]  text-[#808080] text-xs rounded-xl font-normal p-3 gap-3 mb-6"
