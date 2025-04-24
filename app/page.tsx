@@ -44,8 +44,8 @@ const HomePage = () => {
      shallow: true,
    });// Update the URL with the selected category
     setLoading(true); // Set loading to true when a category is selected
-    const categoryParam = searchParams.get("categories") || "All"; // Get the selected category from the URL or default to "All"
-    const decodedCategoryParam = decodeURIComponent(categoryParam); // Decode the category parameter from the URL
+    const categoryParam = searchParams.get("categories") ? searchParams.get("categories") : "All" ; // Get the selected category from the URL or default to "All"
+    const decodedCategoryParam = decodeURIComponent(categoryParam || "All"); // Decode the category parameter from the URL
     setSelectedCategory(decodedCategoryParam);
     console.log("Selected category:", decodedCategoryParam); // Log the selected category
     // Update the selected category state
@@ -57,6 +57,21 @@ const HomePage = () => {
       );
     }
   };
+
+  useEffect(() => {
+    const categoryParam = searchParams.get("categories") || "All"; // Get the selected category from the URL or default to "All"
+    const decodedCategoryParam = decodeURIComponent(categoryParam); // Decode the category parameter from the URL
+    setSelectedCategory(decodedCategoryParam); // Update the selected category state
+    if (decodedCategoryParam === "All") {
+      setFilteredProducts(products);
+    } else {
+      setFilteredProducts(
+        products.filter((product) => product.category.name === decodedCategoryParam)
+      );
+    }
+
+    // This makes sure that shared link with selected category will return the correct products
+  }, [searchParams.get("categories"), products]);
 
   return (
     <>
