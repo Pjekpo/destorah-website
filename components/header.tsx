@@ -46,6 +46,7 @@ export const NavBar = () => {
             objectFit="contain"
             layout="fill"
             objectPosition="center"
+            priority
           />
         </Link>
         <div className="hidden md:flex">
