@@ -130,6 +130,11 @@ function HomePage (){
         {/* Shop by Category */}
         <section className="py-4 mb-12 w-full flex flex-col sm:py-14 sm:px-14 md:py-20 md:px-20 relative">
           <div className="container flex w-full flex-col">
+              <Suspense fallback={<div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                {Array.from({ length: 8 }).map((_, index) => (
+                  <SkeletonProductCard key={index} detailedView={false} />
+                ))}
+              </div>}>
             <div className="flex justify-between items-center gap-4 mb-8 flex-wrap lg:flex-nowrap w-full">
               <h2 className="font-medium text-2xl sm:text-4xl">
                 Shop by Category
@@ -151,6 +156,7 @@ function HomePage (){
             ) : (
               <ProductGridServer products={filteredProducts} />
             )}
+            </Suspense>
           </div>
         </section>
         <section className="px-4 pt-4 sm:px-16 md:px-20 flex flex-col justify-center items-center w-full bg-[#1E2E10] relative overflow-hidden min-h-screen lg:h-[35rem]">
