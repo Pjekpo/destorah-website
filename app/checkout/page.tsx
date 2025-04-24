@@ -56,7 +56,7 @@ const CheckoutPage: React.FC = () => {
     >
       <div className="flex justify-between w-full items-center h-20 md:h-[6rem] border-b border-[#CCCCCC]">
         <div className="font-medium text-lg md:text-2xl text-[#3B3B3B] flex justify-between items-center h-20 md:h-[6rem]">
-          Your Cart
+          Your Cart.
         </div>
         <Link href="/" className="relative h-4 w-4">
           <Image
