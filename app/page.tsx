@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Suspense } from "react";
 import { NavBar } from "@/components/header";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,14 +8,14 @@ import CategoryTabs from "@/components/category-tabs";
 import { getProducts } from "@/lib/products";
 import { Product } from "@/types/product";
 import SkeletonProductCard from "@/components/productCardLoader"; // Import the SkeletonProductCard component
+import SearchParamsWrapper from "@/components/searchParamComponent"; // Import the SearchParamsWrapper component
 import { motion } from 'framer-motion';
 import { useRouter } from "next/navigation";
-import { useSearchParams } from "next/navigation";
+
 
 
 function HomePage (){
   const router = useRouter();
-  const searchParams = useSearchParams();
 
   const [products, setProducts] = useState<Product[]>([]);
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
@@ -46,38 +45,9 @@ function HomePage (){
       scroll: false,
     }); // Update the URL with the selected category without a page refetch
     setLoading(true); // Set loading to true when a category is selected
-    const categoryParam = searchParams.get("categories") ? searchParams.get("categories") : "All" ; // Get the selected category from the URL or default to "All"
-    const decodedCategoryParam = decodeURIComponent(categoryParam || "All"); // Decode the category parameter from the URL
-    setSelectedCategory(decodedCategoryParam);
-    console.log("Selected category:", decodedCategoryParam); // Log the selected category
-    // Update the selected category state
-    if (category === "All") {
-      setFilteredProducts(products);
-    } else {
-      setFilteredProducts(
-        products.filter((product) => product.category.name === category)
-      );
+   
     }
-  };
 
-   useEffect(() => {
-     // Ensure this logic runs only on the client side
-     if (typeof window !== "undefined") {
-       const categoryParam = searchParams.get("categories") || "All";
-       const decodedCategoryParam = decodeURIComponent(categoryParam);
-       setSelectedCategory(decodedCategoryParam);
-
-       if (decodedCategoryParam === "All") {
-         setFilteredProducts(products);
-       } else {
-         setFilteredProducts(
-           products.filter(
-             (product) => product.category.name === decodedCategoryParam
-           )
-         );
-       }
-     }
-   }, [searchParams, products]);
 
   return (
     <>
@@ -127,32 +97,31 @@ function HomePage (){
             </div>
           </div>
         </section>
-        {/* Shop by Category */}
-        <section className="py-4 mb-12 w-full flex flex-col sm:py-14 sm:px-14 md:py-20 md:px-20 relative">
-          <div className="container flex w-full flex-col">
-            <div className="flex justify-between items-center gap-4 mb-8 flex-wrap lg:flex-nowrap w-full">
-              <h2 className="font-medium text-2xl sm:text-4xl">
-                Shop by Category
-              </h2>
-              <CategoryTabs
-                categories={categories}
-                selectedCategory={selectedCategory}
-                onSelectCategory={handleCategorySelect}
-                setLoading={setLoading}
-              />
-            </div>
+       <SearchParamsWrapper
+  setSelectedCategory={setSelectedCategory}
+  setFilteredProducts={setFilteredProducts}
+  products={products}
+>
+  {/* Shop by Category */}
+  <section className="py-4 mb-12 w-full flex flex-col sm:py-14 sm:px-14 md:py-20 md:px-20 relative">
+    <div className="container flex w-full flex-col">
+      <div className="flex justify-between items-center gap-4 mb-8 flex-wrap lg:flex-nowrap w-full">
+        <h2 className="font-medium text-2xl sm:text-4xl">Shop by Category</h2>
+        <CategoryTabs categories={categories} selectedCategory={selectedCategory} onSelectCategory={handleCategorySelect} setLoading={setLoading} />
+      </div>
 
-            {loading ? (
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                {Array.from({ length: 8 }).map((_, index) => (
-                  <SkeletonProductCard key={index} detailedView={false} />
-                ))}
-              </div>
-            ) : (
-              <ProductGridServer products={filteredProducts} />
-            )}
-          </div>
-        </section>
+      {loading ? (
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {Array.from({ length: 8 }).map((_, index) => (
+            <SkeletonProductCard key={index} detailedView={false} />
+          ))}
+        </div>
+      ) : (
+        <ProductGridServer products={filteredProducts} />
+      )}
+    </div>
+  </section>
+</SearchParamsWrapper>
         <section className="px-4 pt-4 sm:px-16 md:px-20 flex flex-col justify-center items-center w-full bg-[#1E2E10] relative overflow-hidden min-h-screen lg:h-[35rem]">
           <div className="flex w-full h-[1px] bg-[#ffd900d8] absolute top-16  lg:top-[14%]"></div>
           <div className="flex w-full h-[1px] bg-[#ffd900d8] absolute bottom-16 lg:bottom-[14%]"></div>
