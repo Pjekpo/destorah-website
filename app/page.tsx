@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Suspense } from "react";
 import { NavBar } from "@/components/header";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,7 +14,7 @@ import { useRouter } from "next/navigation";
 import { useSearchParams } from "next/navigation";
 
 
-const HomePage = () => {
+function HomePage (){
   const router = useRouter();
   const searchParams = useSearchParams();
 
