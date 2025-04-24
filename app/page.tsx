@@ -40,9 +40,7 @@ const HomePage = () => {
   }, []);
 
   const handleCategorySelect = (category: string) => {
-   router.push(`/?categories=${encodeURIComponent(category)}`, undefined, {
-     shallow: true,
-   });// Update the URL with the selected category
+   router.push(`/?categories=${encodeURIComponent(category)}`);// Update the URL with the selected category
     setLoading(true); // Set loading to true when a category is selected
     const categoryParam = searchParams.get("categories") ? searchParams.get("categories") : "All" ; // Get the selected category from the URL or default to "All"
     const decodedCategoryParam = decodeURIComponent(categoryParam || "All"); // Decode the category parameter from the URL
@@ -122,7 +120,7 @@ const HomePage = () => {
           </div>
         </section>
         {/* Shop by Category */}
-        <section className="py-4 mb-12 px-0 w-full flex flex-col sm:py-14 sm:px-14 md:py-20 md:px-20 relative">
+        <section className="py-4 mb-12 w-full flex flex-col sm:py-14 sm:px-14 md:py-20 md:px-20 relative">
           <div className="container flex w-full flex-col">
             <div className="flex justify-between items-center gap-4 mb-8 flex-wrap lg:flex-nowrap w-full">
               <h2 className="font-medium text-2xl sm:text-4xl">
