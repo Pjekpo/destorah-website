@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Suspense } from "react";
 import { NavBar } from "@/components/header";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,7 +14,7 @@ import { useRouter } from "next/navigation";
 import { useSearchParams } from "next/navigation";
 
 
-const HomePage = () => {
+function HomePage (){
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -40,7 +41,10 @@ const HomePage = () => {
   }, []);
 
   const handleCategorySelect = (category: string) => {
-   router.push(`/?categories=${encodeURIComponent(category)}`);// Update the URL with the selected category
+   
+    router.push(`/?categories=${encodeURIComponent(category)}`, {
+      scroll: false,
+    }); // Update the URL with the selected category without a page refetch
     setLoading(true); // Set loading to true when a category is selected
     const categoryParam = searchParams.get("categories") ? searchParams.get("categories") : "All" ; // Get the selected category from the URL or default to "All"
     const decodedCategoryParam = decodeURIComponent(categoryParam || "All"); // Decode the category parameter from the URL
@@ -56,20 +60,24 @@ const HomePage = () => {
     }
   };
 
-  useEffect(() => {
-    const categoryParam = searchParams.get("categories") || "All"; // Get the selected category from the URL or default to "All"
-    const decodedCategoryParam = decodeURIComponent(categoryParam); // Decode the category parameter from the URL
-    setSelectedCategory(decodedCategoryParam); // Update the selected category state
-    if (decodedCategoryParam === "All") {
-      setFilteredProducts(products);
-    } else {
-      setFilteredProducts(
-        products.filter((product) => product.category.name === decodedCategoryParam)
-      );
-    }
+   useEffect(() => {
+     // Ensure this logic runs only on the client side
+     if (typeof window !== "undefined") {
+       const categoryParam = searchParams.get("categories") || "All";
+       const decodedCategoryParam = decodeURIComponent(categoryParam);
+       setSelectedCategory(decodedCategoryParam);
 
-    // This makes sure that shared link with selected category will return the correct products
-  }, [searchParams.get("categories"), products]);
+       if (decodedCategoryParam === "All") {
+         setFilteredProducts(products);
+       } else {
+         setFilteredProducts(
+           products.filter(
+             (product) => product.category.name === decodedCategoryParam
+           )
+         );
+       }
+     }
+   }, [searchParams, products]);
 
   return (
     <>
