@@ -5,6 +5,15 @@
 *{
   outline: none;
 }
+html{
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
+}
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 4rem;
+  }
+}
 @layer base {
   :root {
     --background: #416422;

@@ -77,7 +77,7 @@ function HomePage (){
                 Enjoy Authentic Nigerian Food Products, Delivered to Your
                 Doorstep – No Matter Where You Are!
               </span>
-              <Link href="/categories/all">
+              <Link href="/#shop">
                 <button className="bg-[#F5B937] mx-auto sm:mx-0 text-[#FAFAFA] text-base font-medium rounded-xl px-6 sm:px-8 py-3 mt-4 flex items-center justify-center w-fit">
                   Explore Products
                 </button>
@@ -97,31 +97,41 @@ function HomePage (){
             </div>
           </div>
         </section>
-       <SearchParamsWrapper
-  setSelectedCategory={setSelectedCategory}
-  setFilteredProducts={setFilteredProducts}
-  products={products}
->
-  {/* Shop by Category */}
-  <section className="py-4 mb-12 w-full flex flex-col sm:py-14 sm:px-14 md:py-20 md:px-20 relative">
-    <div className="container flex w-full flex-col">
-      <div className="flex justify-between items-center gap-4 mb-8 flex-wrap lg:flex-nowrap w-full">
-        <h2 className="font-medium text-2xl sm:text-4xl">Shop by Category</h2>
-        <CategoryTabs categories={categories} selectedCategory={selectedCategory} onSelectCategory={handleCategorySelect} setLoading={setLoading} />
-      </div>
+        <SearchParamsWrapper
+          setSelectedCategory={setSelectedCategory}
+          setFilteredProducts={setFilteredProducts}
+          products={products}
+        >
+          {/* Shop by Category */}
+          <section
+            className="py-4 mb-12 w-full flex flex-col sm:py-14 sm:px-14 md:py-20 md:px-20 relative"
+            id="shop"
+          >
+            <div className="container flex w-full flex-col">
+              <div className="flex justify-between items-center gap-4 mb-8 flex-wrap lg:flex-nowrap w-full">
+                <h2 className="font-medium text-2xl sm:text-4xl">
+                  Shop by Category
+                </h2>
+                <CategoryTabs
+                  categories={categories}
+                  selectedCategory={selectedCategory}
+                  onSelectCategory={handleCategorySelect}
+                  setLoading={setLoading}
+                />
+              </div>
 
-      {loading ? (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {Array.from({ length: 8 }).map((_, index) => (
-            <SkeletonProductCard key={index} detailedView={false} />
-          ))}
-        </div>
-      ) : (
-        <ProductGridServer products={filteredProducts} />
-      )}
-    </div>
-  </section>
-</SearchParamsWrapper>
+              {loading ? (
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                  {Array.from({ length: 8 }).map((_, index) => (
+                    <SkeletonProductCard key={index} detailedView={false} />
+                  ))}
+                </div>
+              ) : (
+                <ProductGridServer products={filteredProducts} />
+              )}
+            </div>
+          </section>
+        </SearchParamsWrapper>
         <section className="px-4 pt-4 sm:px-16 md:px-20 flex flex-col justify-center items-center w-full bg-[#1E2E10] relative overflow-hidden min-h-screen lg:h-[35rem]">
           <div className="flex w-full h-[1px] bg-[#ffd900d8] absolute top-16  lg:top-[14%]"></div>
           <div className="flex w-full h-[1px] bg-[#ffd900d8] absolute bottom-16 lg:bottom-[14%]"></div>
@@ -182,7 +192,7 @@ function HomePage (){
               Farm-fresh food with rich tradition. Delivered to your home,
               wherever that may be.
             </span>
-            <Link href="/">
+            <Link href="/#shop">
               <button className="bg-[#F5B937] text-[#FAFAFA] text-base font-medium rounded-xl px-6 sm:px-8 py-3 mt-4 flex items-center justify-center w-fit">
                 Shop All Products
               </button>

@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 interface CategoryTabsProps {
   categories: string[];
@@ -24,7 +24,11 @@ function CategoryTabs ({
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get("categories") || "All"; // Get the selected category from the URL or default to "All"
   const decodedCategoryParam = decodeURIComponent(categoryParam); // Decode the category parameter from the URL
-  const [selectedCat, setSelectedCat] = useState<string>(decodedCategoryParam || "All"); 
+  const [selectedCat, setSelectedCat] = useState<string>(decodedCategoryParam || "All");
+
+  useEffect(() => {
+    setSelectedCat(decodedCategoryParam); // Update the selected category state when the component mounts
+  }, [decodedCategoryParam]);
 
   return (
     <div className="flex w-full lg:w-[60%] overflow-x-auto border-y-[1px] py-2 border-y-[#416422] gap-2 scrollbar-hide">
