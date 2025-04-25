@@ -5,7 +5,7 @@ import ReviewStars from "./reviewStars";
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 // ReviewsComponent
-function ReviewsComponent({ reviews }: { reviews: Review[] }) {
+function ReviewsComponent({ reviews }: { reviews?: Review[] }) {
   const [rating, setRating] = useState<number | null>(null); // Initialize rating state
   const [isReviewing, setIsReviewing] = useState(false); // Initialize isReviewing state
   const reviewBoxRef = useRef<HTMLDivElement>(null); // Ref for the review box
@@ -158,7 +158,7 @@ function ReviewsComponent({ reviews }: { reviews: Review[] }) {
                 Verified Ratings
               </span>
               <span className="bg-[#FAFAFA] rounded-xl border border-[#E6E6E6] px-3 py-[2px] font-normal text-sm sm:text-base text-[#3B3B3B]">
-                {`Reviews (${reviews.length})`}
+                {`Reviews (${reviews?.length || "0"})`}
               </span>
             </div>
             <div className="flex justify-start h-fit items-center gap-1 border-b-[1px] border-[#E6E6E6] pb-3">

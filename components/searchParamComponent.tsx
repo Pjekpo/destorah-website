@@ -28,7 +28,7 @@ const SearchParamsLogic = ({
         return products;
       }
       return products.filter(
-        (product: any) => product.category.name === decodedCategoryParam
+        (product: any) => product.category === decodedCategoryParam
       );
     });
   }, [searchParams, products, setSelectedCategory, setFilteredProducts]);

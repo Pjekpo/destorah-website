@@ -14,7 +14,7 @@ import { useRouter } from "next/navigation";
 
 
 
-function HomePage (){
+function HomePage() {
   const router = useRouter();
 
   const [products, setProducts] = useState<Product[]>([]);
@@ -22,32 +22,45 @@ function HomePage (){
   const [categories, setCategories] = useState<string[]>(["All"]);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [loading, setLoading] = useState<boolean>(false);
+  const STORE_ID = process.env.NEXT_PUBLIC_STORE_ID;
 
   useEffect(() => {
     async function fetchProducts() {
-      const products = await getProducts();
-      setProducts(products);
+      setLoading(true); // Set loading to true when fetching products
+      if (!STORE_ID) {
+        console.error("STORE_ID is not defined in the environment variables.");
+        return;
+      }
+      try {
+        const result = await getProducts(STORE_ID);
+        const products = result?.products;
+        setProducts(products || []); // Use an empty array if result.products is undefined
 
-      const uniqueCategories = Array.from(
-        new Set(products.map((product) => product.category.name))
-      );
-      setCategories(["All", ...uniqueCategories]);
+        const uniqueCategories = Array.from(
+          new Set((products ?? []).map((product) => product.category))
+        );
+        setCategories(["All", ...uniqueCategories]);
 
-      setFilteredProducts(products);
+        setFilteredProducts(products || []);
+      }
+      catch (error) {
+        console.error("Error fetching products:", error); // Log the error to the console
+      }
+
+      finally {
+        setLoading(false); // Set loading to false after fetching products
+      }
     }
 
     fetchProducts();
   }, []);
 
   const handleCategorySelect = (category: string) => {
-   
     router.push(`/?categories=${encodeURIComponent(category)}`, {
       scroll: false,
     }); // Update the URL with the selected category without a page refetch
     setLoading(true); // Set loading to true when a category is selected
-   
-    }
-
+  };
 
   return (
     <>
@@ -117,6 +130,7 @@ function HomePage (){
                   selectedCategory={selectedCategory}
                   onSelectCategory={handleCategorySelect}
                   setLoading={setLoading}
+                  loading={loading}
                 />
               </div>
 
