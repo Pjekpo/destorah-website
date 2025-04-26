@@ -8,6 +8,7 @@ interface CategoryTabsProps {
   selectedCategory: string;
   onSelectCategory: (category: string) => void;
   setLoading: (loading: boolean) => void;
+  loading: boolean;
 }
 
 function CategoryTabs ({
@@ -15,6 +16,7 @@ function CategoryTabs ({
   selectedCategory,
   onSelectCategory,
   setLoading,
+  loading,
 }: CategoryTabsProps) {
   const handleCategoryClick = (category: string) => {
     setLoading(true);
@@ -32,21 +34,26 @@ function CategoryTabs ({
 
   return (
     <div className="flex w-full lg:w-[60%] overflow-x-auto border-y-[1px] py-2 border-y-[#416422] gap-2 scrollbar-hide">
-      {categories.map((category) => (
-        <Button
-          key={category}
-          variant={selectedCat === category ? "default" : "outline"}
-          className="whitespace-nowrap"
-          onClick={() => {
-            handleCategoryClick(category);
-            setSelectedCat(category);
-          }}
-
-          
-        >
-          {category}
-        </Button>
-      ))}
+      {loading
+        ? Array.from({ length: 5 }).map((_, index) => (
+            <div
+              key={index}
+              className="animate-pulse bg-gray-300 rounded-lg h-10 w-24"
+            ></div>
+          ))
+        : categories.map((category) => (
+            <Button
+              key={category}
+              variant={selectedCat === category ? "default" : "outline"}
+              className="whitespace-nowrap"
+              onClick={() => {
+                handleCategoryClick(category);
+                setSelectedCat(category);
+              }}
+            >
+              {category}
+            </Button>
+          ))}
     </div>
   );
 };

@@ -27,8 +27,6 @@ function ProductCard({
   detailedView,
   selectedTab,
 }: ProductCardProps) {
-  const router = useRouter();
-  const pathName = usePathname();
   const [addedToCart, setAddedToCart] = useState(false);
   const [showText, setShowText] = useState(false);
   const [quantity, setQuantity] = useState(1);
@@ -80,7 +78,6 @@ function ProductCard({
 
   const cardContent = (
     <>
-      
       <div
         className={`relative ${
           detailedView
@@ -99,7 +96,7 @@ function ProductCard({
           <Button
             size="sm"
             variant="ghost"
-            className={`absolute md:top-2 right-4 top-4 md:left-2 h-8 p-0 transition-all duration-500 ${
+            className={`absolute md:top-2 top-2 right-2 sm:right-4 sm:top-4 md:left-2 h-8 p-0 transition-all duration-500 bg-white/75 ${
               showText ? "w-auto px-4" : "w-8"
             }`}
             onClick={(e) => {
@@ -108,7 +105,9 @@ function ProductCard({
             }}
           >
             {showText ? (
-              <span className="text-[#416422] text-xs sm:text-sm">Added to Cart</span>
+              <span className="text-[#416422] text-xs sm:text-sm">
+                Added to Cart
+              </span>
             ) : addedToCart ? (
               <Check className="h-4 w-4 mr-1 text-[#416422]" />
             ) : (
@@ -121,7 +120,7 @@ function ProductCard({
       <div className="px-3 py-2 w-full md:w-1/2 flex flex-col justify-between items-start gap-2">
         {detailedView && (
           <>
-            <h2 className="font-normal text-2xl text-[#262626]">{`${product.name} (${product.amount})`}</h2>
+            <h2 className="font-normal text-2xl text-[#262626]">{`${product.name}`}</h2>
             <h2 className="font-medium text-4xl text-[#416422]">
               {formatCurrency(product.price)}
             </h2>
@@ -133,7 +132,7 @@ function ProductCard({
               {product.description}
             </span>
             <div className="flex flex-col justify-start items-start gap-4 font-normal text-xs text-[#545454] pt-4">
-              {product.benefits.items.map((benefit, index) => (
+              {product.benefits?.items?.map((benefit, index) => (
                 <span key={index} className="flex items-center gap-2">
                   <span className="relative flex justify-center items-center w-4 h-4">
                     <Image alt="" src={"/green tick.png"} layout="fill"></Image>
@@ -233,11 +232,12 @@ function ProductCard({
       </div>
       {!detailedView && (
         <div className="sm:px-3 sm:py-2 p-1 absolute sm:bottom-4 bottom-2 left-1/2 transform -translate-x-1/2 bg-[#FAFAFA] flex w-[95%] sm:w-[90%] justify-between items-center gap-1 rounded-xl border-[1px] border-[#E6E6E6]">
-          <div className="flex flex-col justify-center items-start">
-            <h3 className="font-normal text-xs max-w-14 sm:max-w-full sm:text-base text-[#262626] truncate">
+          <div className="flex flex-col justify-center w-full items-start">
+            <h3 className="w-14 truncate overflow-hidden text-overflow-ellipsis whitespace-nowrap">
               {product.name}
             </h3>
-            <span className="font-normal text-xs sm:text-xs text-[#808080]">
+
+            <span className="font-normal text-xs sm:text-xs text-[#808080] truncate overflow-hidden text-overflow-ellipsis whitespace-nowrap">
               {product.amount ? `(${product.amount})` : "(1Kg)"}
             </span>
           </div>

@@ -1,7 +1,4 @@
-export interface Category {
-  id: string;
-  name: string;
-}
+
 
 export interface Benefits {
   items: string[];
@@ -19,10 +16,12 @@ export interface Product {
   description: string;
   benefits: Benefits;
   amount?: string; // Make amount optional
-  price: number;
+  price: string;
   imageUrl: string;
-  categoryId: string;
-  stock: number;
-  category: Category;
-  reviews: Review[]; // Add reviews property
+  // categoryId: string;
+  stock: string;
+  category: string;
+  reviews?: Review[]; // Add reviews property
+  storeId?: string; // Optional property for store ID
+  extra?: Record<string, any>; // Optional property for additional data
 }
