@@ -117,7 +117,7 @@ function HomePage() {
         >
           {/* Shop by Category */}
           <section
-            className="py-4 mb-12 w-full flex flex-col sm:py-14 sm:px-14 md:py-20 md:px-20 relative"
+            className="py-4 mb-12 w-full flex flex-col sm:py-14 sm:px-14 md:py-20 md:px-8 relative"
             id="shop"
           >
             <div className="container flex w-full flex-col">

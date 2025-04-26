@@ -137,3 +137,57 @@ html{
   border-top-right-radius: 4rem;
   border-top-left-radius: 4rem;
 }
+
+.custom-width{
+
+}
+.small-price{
+  display: none;
+}
+@media (min-width: 760px) {
+  .custom-width {
+    width: 4rem;
+    font-size: 14px;
+  }
+}
+@media (min-width: 640px) {
+  .custom-width {
+    width: 4rem;
+    font-size: 14px;
+  }
+}
+@media (max-width: 600px) {
+  .custom-width {
+    width: 8rem;
+    font-size: 14px;
+  }
+}
+@media (max-width: 540px) {
+  .custom-width {
+    width: 4rem;
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .custom-width {
+    width: 3rem;
+    font-size: 12px;
+  }
+}
+@media (max-width: 340px) {
+  .custom-width {
+    width: 100%;
+    font-size: 12px;
+  }
+  .price{
+   display: none;
+  }
+  .small-price{
+    display: block;
+  }
+}
+.dangerously-set-html ul {
+  list-style-image: url("/green tick.png");
+  margin-left: 1rem !important;
+}
+
