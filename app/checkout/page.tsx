@@ -5,6 +5,7 @@ import { FaTrash } from 'react-icons/fa';
 import Link from 'next/link';
 import { formatCurrency } from '@/lib/utils';
 import { motion } from 'framer-motion'
+import { useRouter } from 'next/navigation';
 interface CartItem {
   id: number;
   name: string;
@@ -18,7 +19,10 @@ const CheckoutPage: React.FC = () => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [subtotal, setSubtotal] = useState(0);
   const shippingCharge = 50; // shipping charge
-
+const router = useRouter();
+  const handleBack = () => {
+    router.back(); // Go back to the previous page
+  }
   useEffect(() => {
     const items = JSON.parse(localStorage.getItem('cartItem') || '[]');
     setCartItems(items);
@@ -58,7 +62,7 @@ const CheckoutPage: React.FC = () => {
         <div className="font-medium text-lg md:text-2xl text-[#3B3B3B] flex justify-between items-center h-20 md:h-[6rem]">
           Your Cart.
         </div>
-        <Link href="/" className="relative h-4 w-4">
+        <span className="relative h-4 w-4 cursor-pointer" onClick={handleBack}>
           <Image
             src="/x close.png"
             alt=""
@@ -66,7 +70,7 @@ const CheckoutPage: React.FC = () => {
             objectFit="contain"
             objectPosition="center"
           ></Image>
-        </Link>
+        </span>
       </div>
 
       {cartItems.length === 0 ? (

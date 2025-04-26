@@ -10,8 +10,7 @@ import SkeletonProductCard from "@/components/productCardLoader";
 import { motion, AnimatePresence } from 'framer-motion';
 import ShippingAndDeliveryComponent from "./shippingAndDelivery";
 import ReviewsComponent from "./reviews";
-import { useRouter } from "next/navigation";
-import { usePathname } from "next/navigation";
+import DOMPurify from "dompurify";
 
 interface ProductCardProps {
   product: Product;
@@ -31,6 +30,7 @@ function ProductCard({
   const [showText, setShowText] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(true);
+    const [safeHTML, setSafeHTML] = useState<string | null>(null);
 
   useEffect(() => {
     // Retrieve cart items from localStorage
@@ -42,6 +42,11 @@ function ProductCard({
     setAddedToCart(isProductInCart);
     setLoading(false);
   }, [product.id]);
+
+  useEffect(() => {
+   const sanitizedDescription = DOMPurify.sanitize(product.description || '');
+   setSafeHTML(sanitizedDescription);
+  }, [loading, product.description]);
 
   const handleAddToCart = () => {
     setShowText(true);
@@ -128,10 +133,12 @@ function ProductCard({
         )}
         {detailedView && (
           <>
-            <span className="font-normal pt-4 text-base text-[#545454]">
-              {product.description}
-            </span>
-            <div className="flex flex-col justify-start items-start gap-4 font-normal text-xs text-[#545454] pt-4">
+            
+            <div
+              className="dangerously-set-html font-normal pt-4 text-base text-[#545454]"
+              dangerouslySetInnerHTML={{ __html: safeHTML || "" }}
+            />
+            {/* <div className="flex flex-col justify-start items-start gap-4 font-normal text-xs text-[#545454] pt-4">
               {product.benefits?.items?.map((benefit, index) => (
                 <span key={index} className="flex items-center gap-2">
                   <span className="relative flex justify-center items-center w-4 h-4">
@@ -140,7 +147,7 @@ function ProductCard({
                   <span>{benefit}</span>
                 </span>
               ))}
-            </div>
+            </div> */}
           </>
         )}
         {showQuantityControls && (
@@ -233,15 +240,15 @@ function ProductCard({
       {!detailedView && (
         <div className="sm:px-3 sm:py-2 p-1 absolute sm:bottom-4 bottom-2 left-1/2 transform -translate-x-1/2 bg-[#FAFAFA] flex w-[95%] sm:w-[90%] justify-between items-center gap-1 rounded-xl border-[1px] border-[#E6E6E6]">
           <div className="flex flex-col justify-center w-full items-start">
-            <h3 className="w-14 truncate overflow-hidden text-overflow-ellipsis whitespace-nowrap">
+            <h3 className="custom-width truncate overflow-hidden text-overflow-ellipsis whitespace-nowrap">
               {product.name}
             </h3>
 
-            <span className="font-normal text-xs sm:text-xs text-[#808080] truncate overflow-hidden text-overflow-ellipsis whitespace-nowrap">
-              {product.amount ? `(${product.amount})` : "(1Kg)"}
+            <span className="font-normal small-price text-xs sm:text-xs text-[#808080] truncate overflow-hidden text-overflow-ellipsis whitespace-nowrap">
+              {formatCurrency(product.price)}
             </span>
           </div>
-          <span className="font-medium text-xs sm:text-lg px-2 py-1 rounded-[5px] bg-[#DAEDCA] text-[#416422]">
+          <span className="font-medium text-xs sm:text-lg price px-2 py-1 rounded-[5px] bg-[#DAEDCA] text-[#416422]">
             {formatCurrency(product.price)}
           </span>
         </div>
