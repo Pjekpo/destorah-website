@@ -11,7 +11,7 @@ function ShippingAndDeliveryComponent() {
       exit={{ opacity: 0, x: 100 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
-      className="flex flex-col justify-start items-start relative w-full md:w-1/2 -top-6 text-[#545454] font-normal text-base"
+      className="flex flex-col justify-start items-start relative w-full md:w-1/2 -top-6 text-[#545454] font-normal text-sm lg:text-base"
     >
       <p className="mb-4">
         Your order would be processed withing 24 working hours

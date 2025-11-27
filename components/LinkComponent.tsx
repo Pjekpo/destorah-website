@@ -10,7 +10,8 @@ interface LinkProps {
 
 export const LinkComponent = ({ path, color, text }: LinkProps) => {
   const pathname = usePathname();
-  let pathOkay = `/${path}` === pathname;
+  // let pathOkay = `/${path}` === pathname;
+  const pathOkay = pathname === "/" && text === "Home";
   return (
     <Link
       href={`/${path}`}

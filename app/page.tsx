@@ -120,7 +120,7 @@ function HomePage() {
             className="py-4 mb-12 w-full flex flex-col sm:py-14 sm:px-14 md:py-20 md:px-8 relative"
             id="shop"
           >
-            <div className="container flex w-full flex-col">
+            <div className="px-4 flex w-full flex-col">
               <div className="flex justify-between items-center gap-4 mb-8 flex-wrap lg:flex-nowrap w-full">
                 <h2 className="font-medium text-2xl sm:text-4xl">
                   Shop by Category

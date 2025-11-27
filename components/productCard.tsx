@@ -11,6 +11,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import ShippingAndDeliveryComponent from "./shippingAndDelivery";
 import ReviewsComponent from "./reviews";
 import DOMPurify from "dompurify";
+import ProductImage from "./productImage";
 
 interface ProductCardProps {
   product: Product;
@@ -90,12 +91,8 @@ function ProductCard({
             : "aspect-square"
         }`}
       >
-        <Image
-          src={product.imageUrl || "/placeholder.svg"}
-          alt={product.name}
-          layout="fill"
-          objectFit="contain"
-          objectPosition="center"
+        <ProductImage
+          product
         />
         {!detailedView && (
           <Button
@@ -133,7 +130,6 @@ function ProductCard({
         )}
         {detailedView && (
           <>
-            
             <div
               className="dangerously-set-html font-normal pt-4 text-base text-[#545454]"
               dangerouslySetInnerHTML={{ __html: safeHTML || "" }}
@@ -240,15 +236,15 @@ function ProductCard({
       {!detailedView && (
         <div className="sm:px-3 sm:py-2 p-1 absolute sm:bottom-4 bottom-2 left-1/2 transform -translate-x-1/2 bg-[#FAFAFA] flex w-[95%] sm:w-[90%] justify-between items-center gap-1 rounded-xl border-[1px] border-[#E6E6E6]">
           <div className="flex flex-col justify-center w-full items-start">
-            <h3 className="custom-width truncate overflow-hidden text-overflow-ellipsis whitespace-nowrap">
+            <h3 className="custom-width line-clamp-1 overflow-hidden text-ellipsis text-sm">
               {product.name}
             </h3>
 
-            <span className="font-normal small-price text-xs sm:text-xs text-[#808080] truncate overflow-hidden text-overflow-ellipsis whitespace-nowrap">
+            <span className="font-normal small-price text-[10px] sm:text-xs  bg-[#DAEDCA] text-[#416422] truncate overflow-hidden rounded-[5px] px-1 text-overflow-ellipsis whitespace-nowrap ml-auto">
               {formatCurrency(product.price)}
             </span>
           </div>
-          <span className="font-medium text-xs sm:text-lg price px-2 py-1 rounded-[5px] bg-[#DAEDCA] text-[#416422]">
+          <span className="font-medium text-xs sm:text-sm price px-2 py-1 rounded-[5px] bg-[#DAEDCA] text-[#416422]">
             {formatCurrency(product.price)}
           </span>
         </div>
