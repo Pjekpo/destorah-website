@@ -12,6 +12,7 @@ import ShippingAndDeliveryComponent from "./shippingAndDelivery";
 import ReviewsComponent from "./reviews";
 import DOMPurify from "dompurify";
 import ProductImage from "./productImage";
+import SocialShare from "./socialShare";
 
 interface ProductCardProps {
   product: Product;
@@ -189,45 +190,8 @@ function ProductCard({
                     Buy Now
                   </span>
                 </div>
-                <div className="flex mt-6">Share Product</div>
-                <div className="flex gap-6 mt-4">
-                  <Link href={"/"} className="relative h-4 w-4">
-                    <Image
-                      src="/wa.png"
-                      layout="fill"
-                      objectFit="contain"
-                      objectPosition="center"
-                      alt="WhatsApp"
-                    ></Image>
-                  </Link>
-                  <Link href={"/"} className="relative h-4 w-4">
-                    <Image
-                      src="/fb.png"
-                      layout="fill"
-                      objectFit="contain"
-                      objectPosition="center"
-                      alt="Facebook"
-                    ></Image>
-                  </Link>
-                  <Link href={"/"} className="relative h-4 w-4">
-                    <Image
-                      src="/li.png"
-                      layout="fill"
-                      objectFit="contain"
-                      objectPosition="center"
-                      alt="LinkedIn"
-                    ></Image>
-                  </Link>
-                  <Link href={"/"} className="relative h-4 w-4">
-                    <Image
-                      src="/x.png"
-                      layout="fill"
-                      objectFit="contain"
-                      objectPosition="center"
-                      alt="X"
-                    ></Image>
-                  </Link>
-                </div>
+                <div className="flex mt-2">Share Product</div>
+                <SocialShare product={product} /> 
               </>
             )}
           </div>
