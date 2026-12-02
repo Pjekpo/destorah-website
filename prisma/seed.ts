@@ -56,10 +56,10 @@ async function main() {
     },
   ]
 
-  for (const product of products) {
-    if (product.categoryId) {
+  for (const { categoryId, ...product } of products) {
+    if (categoryId) {
       await prisma.product.create({
-        data: product,
+        data: { ...product, categoryId },
       })
     }
   }

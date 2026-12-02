@@ -1,58 +1,56 @@
 "use server";
-import { Product } from "@/types/product";
 import axios from "axios";
-import { Benefits } from "@/types/product";
-import { Review } from "@/types/product";
+import { Product } from "@/types/product";
+import { Mockproducts } from "@/components/mockProducts";
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
-// Product Types
-type ProductData = {
-  name: string;
-  description: string;
-  price: string;
-  stock: string;
-  category: string;
-  storeId?: string;
-  imageUrl: string;
-  extra?: Record<string, any>;
-  id: string;
-  benefits: Benefits;
-};
-
-
+// Catalogue shown when the store backend is not configured or not reachable,
+// so the shop never renders empty. The first four mock entries are the unique
+// products; the rest are duplicates. Placeholder reviews are dropped so no
+// invented customer reviews appear on the live site.
+const FALLBACK_PRODUCTS: Product[] = Mockproducts.slice(0, 4).map((p) => ({
+  ...p,
+  category: p.name === "Cassava Paste" ? "Grain & Staple" : p.category,
+  reviews: [],
+}));
 
 export async function getProducts(
-  storeId: string
-): Promise<{ success: boolean; products?: ProductData[]; message?: string }> {
+  storeId?: string
+): Promise<{ success: boolean; products: Product[]; message?: string }> {
+  if (!BACKEND_URL || !storeId) {
+    console.warn(
+      "NEXT_PUBLIC_BACKEND_URL or NEXT_PUBLIC_STORE_ID is not set; using fallback products."
+    );
+    return { success: true, products: FALLBACK_PRODUCTS };
+  }
+
   try {
-    // Send a GET request to fetch products for the given store
-    const response = await axios.get(
+    const response = await axios.get<Product[]>(
       `${BACKEND_URL}/product/store/${storeId}`,
       {
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
+        timeout: 8000,
       }
     );
 
     const products = response.data;
-    console.log("data uploaded: store Id" + storeId ); // Log the store ID and fetched products
-    // Log the fetched products
-    console.log("Fetched products successfully:", products);
-   
-    return { success: true, products };
-    
-  } catch (error: any) {
-    if (axios.isAxiosError(error) && error.response) {
-      const errorMessage =
-        error.response.data?.message || "Failed to fetch products";
-      console.error("Error fetching products:", errorMessage);
-      return { success: false, message: errorMessage };
+    if (!Array.isArray(products) || products.length === 0) {
+      return { success: true, products: FALLBACK_PRODUCTS };
     }
-
-    console.error("Unexpected error fetching products:", error);
-    return { success: false, message: "An unexpected error occurred" };
+    return { success: true, products };
+  } catch (error: any) {
+    const message = axios.isAxiosError(error)
+      ? error.response?.data?.message || error.message
+      : "An unexpected error occurred";
+    console.error("Error fetching products, using fallback:", message);
+    return { success: false, products: FALLBACK_PRODUCTS, message };
   }
 }
 
+export async function getProductById(
+  id: string
+): Promise<{ product?: Product; products: Product[] }> {
+  const { products } = await getProducts(process.env.NEXT_PUBLIC_STORE_ID);
+  return { product: products.find((p) => p.id === id), products };
+}

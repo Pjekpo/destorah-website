@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { formatCurrency } from '@/lib/utils';
 import { motion } from 'framer-motion'
 import { useRouter } from 'next/navigation';
+import { SITE } from '@/lib/site';
 interface CartItem {
   id: number;
   name: string;
@@ -51,6 +52,32 @@ const router = useRouter();
     calculateSubtotal(updatedItems);
   };
 
+  const handleCheckout = () => {
+    const lines = cartItems.map(
+      (item) =>
+        `- ${item.name}${item.amount ? ` (${item.amount})` : ''} x${item.quantity}: ${formatCurrency(item.price * item.quantity)}`
+    );
+    const message = [
+      'Hello Destorah Foods, I would like to order:',
+      ...lines,
+      `Subtotal: ${formatCurrency(subtotal)}`,
+      `Shipping: ${formatCurrency(shippingCharge)}`,
+      `Total: ${formatCurrency(subtotal + shippingCharge)}`,
+    ].join('\n');
+
+    if (SITE.whatsapp) {
+      window.open(
+        `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    } else if (SITE.email) {
+      window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent('New order')}&body=${encodeURIComponent(message)}`;
+    } else {
+      router.push('/contact');
+    }
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -62,7 +89,7 @@ const router = useRouter();
         <div className="font-medium text-lg md:text-2xl text-[#3B3B3B] flex justify-between items-center h-20 md:h-[6rem]">
           Your Cart.
         </div>
-        <span className="relative h-4 w-4 cursor-pointer" onClick={handleBack}>
+        <button type="button" aria-label="Close cart" className="relative h-4 w-4 cursor-pointer" onClick={handleBack}>
           <Image
             src="/x close.png"
             alt=""
@@ -70,7 +97,7 @@ const router = useRouter();
             objectFit="contain"
             objectPosition="center"
           ></Image>
-        </span>
+        </button>
       </div>
 
       {cartItems.length === 0 ? (
@@ -140,18 +167,18 @@ const router = useRouter();
             ))}
           </div>
           <div className="mt-4 w-full sm:w-1/2 flex flex-col justify-start items-start gap-2 fixed bottom-0 left-0  right-0 sm:relative bg-[#fdfdfd] sm:p-0 p-4">
-            <p className="font-normal justify-between items-center w-full text-base text-[#262626] hidden lg:flex">
-              <p>Subtotal:</p> <p>{formatCurrency(subtotal.toFixed(2))}</p>
-            </p>
-            <p className="font-normal justify-between items-center w-full text-base hidden lg:flex text-[#262626]">
-              <p>Shipping:</p>{" "}
-              <p>{formatCurrency(shippingCharge.toFixed(2))}</p>
-            </p>
-            <p className="font-medium flex justify-between items-center w-full text-lg text-[#262626]">
-              <p>Total:</p>{" "}
-              <p> {formatCurrency((subtotal + shippingCharge).toFixed(2))}</p>
-            </p>
-            <button className="bg-[#F5B937] text-[#FAFAFA] text-base font-medium rounded-xl px-6 sm:px-8 py-3 mt-4 flex items-center justify-center w-full">
+            <div className="font-normal justify-between items-center w-full text-base text-[#262626] hidden lg:flex">
+              <span>Subtotal:</span> <span>{formatCurrency(subtotal)}</span>
+            </div>
+            <div className="font-normal justify-between items-center w-full text-base hidden lg:flex text-[#262626]">
+              <span>Shipping:</span>
+              <span>{formatCurrency(shippingCharge)}</span>
+            </div>
+            <div className="font-medium flex justify-between items-center w-full text-lg text-[#262626]">
+              <span>Total:</span>
+              <span>{formatCurrency(subtotal + shippingCharge)}</span>
+            </div>
+            <button type="button" onClick={handleCheckout} className="bg-[#F5B937] text-[#FAFAFA] text-base font-medium rounded-xl px-6 sm:px-8 py-3 mt-4 flex items-center justify-center w-full">
               Check Out
             </button>
           </div>

@@ -92,9 +92,7 @@ function ProductCard({
             : "aspect-square"
         }`}
       >
-        <ProductImage
-          product
-        />
+        <ProductImage product={product} />
         {!detailedView && (
           <Button
             size="sm"

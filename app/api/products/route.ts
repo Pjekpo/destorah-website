@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { db } from "@/lib/db"
+import { requireAdmin, productCreateSchema } from "@/lib/admin-auth"
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
@@ -26,11 +27,17 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const denied = requireAdmin(request)
+  if (denied) return denied
+
   try {
-    const json = await request.json()
+    const parsed = productCreateSchema.safeParse(await request.json())
+    if (!parsed.success) {
+      return NextResponse.json({ error: "Invalid product data" }, { status: 400 })
+    }
 
     const product = await db.product.create({
-      data: json,
+      data: parsed.data,
     })
 
     return NextResponse.json(product, { status: 201 })

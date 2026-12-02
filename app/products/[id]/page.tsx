@@ -1,75 +1,79 @@
-import { getProducts } from "@/lib/products";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getProductById } from "@/lib/products";
 import Link from "next/link";
 import Image from "next/image";
 import TabsComponent from "@/components/TabsComponent";
-import Head from "next/head"; // Import Head for metadata
+
+const SITE_URL = "https://www.destorah.com";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: { id: string };
+}): Promise<Metadata> {
+  const { product } = await getProductById(params.id);
+  if (!product) return { title: "Product not found | Destorah Foods" };
+
+  const title = `${product.name}${product.amount ? ` (${product.amount})` : ""} | Destorah Foods`;
+  const description = `Buy ${product.name} from Destorah Foods. ${product.description}`.slice(0, 155);
+  const image = product.imageUrl || "/android-chrome-512x512.png";
+
+  return {
+    title,
+    description,
+    alternates: { canonical: `/products/${product.id}` },
+    openGraph: {
+      title,
+      description,
+      url: `${SITE_URL}/products/${product.id}`,
+      type: "website",
+      images: [{ url: image }],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
+  };
+}
 
 export default async function ProductPage({
   params,
 }: {
   params: { id: string };
 }) {
-  const productId = params.id;
+  const { product, products } = await getProductById(params.id);
+  if (!product) notFound();
 
-  const STORE_ID = process.env.NEXT_PUBLIC_STORE_ID;
-  if (!STORE_ID) {
-    throw new Error("STORE_ID is not defined in the environment variables.");
-  }
-
-  const result = await getProducts(STORE_ID);
-  const product = result?.products?.find((p) => p.id === productId);
-
-  const randomProducts = (result?.products ?? [])
-    .filter((p) => product && !Array.isArray(product) && p.id !== product.id) // Exclude current product
+  const randomProducts = products
+    .filter((p) => p.id !== product.id) // Exclude current product
     .sort(() => 0.5 - Math.random()) // Shuffle
     .slice(0, 4); // Pick 4
 
-  if (!product) {
-    return {
-      notFound: true,
-    };
-  }
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description,
+    image: product.imageUrl?.startsWith("/")
+      ? `${SITE_URL}${encodeURI(product.imageUrl)}`
+      : product.imageUrl,
+    brand: { "@type": "Brand", name: "Destorah Foods" },
+    offers: {
+      "@type": "Offer",
+      price: product.price,
+      priceCurrency: "NGN",
+      availability:
+        Number(product.stock) > 0
+          ? "https://schema.org/InStock"
+          : "https://schema.org/OutOfStock",
+      url: `${SITE_URL}/products/${product.id}`,
+    },
+  };
 
   return (
     <>
-      {/* Metadata for SEO and social sharing */}
-      <Head>
-        <title>{product.name} | Destorah Foods</title>
-        <meta
-          name="description"
-          content={`Buy ${product.name} at Destorah Foods. High-quality products for your needs.`}
-        />
-        <meta
-          property="og:title"
-          content={`${product.name} | Destorah Foods`}
-        />
-        <meta
-          property="og:description"
-          content={`Discover ${product.name} on Destorah Foods.`}
-        />
-        <meta
-          property="og:image"
-          content={product.imageUrl || "/android-chrome-512x512.png"}
-        />
-        <meta
-          property="og:url"
-          content={`https://destorahfoods.com/products/${product.id}`}
-        />
-        <meta property="og:type" content="product" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content={`${product.name} | Destorah Foods`}
-        />
-        <meta
-          name="twitter:description"
-          content={`Shop ${product.name} now at Destorah Foods.`}
-        />
-        <meta
-          name="twitter:image"
-          content={product.imageUrl || "/android-chrome-512x512.png"}
-        />
-      </Head>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
 
       <div className="pt-12 pb-40 sm:px-16 md:px-20 container flex justify-start items-start flex-col mx-auto px-4">
         <Link

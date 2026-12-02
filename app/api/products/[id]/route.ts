@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { db } from "@/lib/db"
+import { requireAdmin, productUpdateSchema } from "@/lib/admin-auth"
 
 export async function GET(request: Request, { params }: { params: { id: string } }) {
   try {
@@ -24,14 +25,20 @@ export async function GET(request: Request, { params }: { params: { id: string }
 }
 
 export async function PATCH(request: Request, { params }: { params: { id: string } }) {
+  const denied = requireAdmin(request)
+  if (denied) return denied
+
   try {
-    const json = await request.json()
+    const parsed = productUpdateSchema.safeParse(await request.json())
+    if (!parsed.success) {
+      return NextResponse.json({ error: "Invalid product data" }, { status: 400 })
+    }
 
     const product = await db.product.update({
       where: {
         id: params.id,
       },
-      data: json,
+      data: parsed.data,
     })
 
     return NextResponse.json(product)
@@ -42,6 +49,9 @@ export async function PATCH(request: Request, { params }: { params: { id: string
 }
 
 export async function DELETE(request: Request, { params }: { params: { id: string } }) {
+  const denied = requireAdmin(request)
+  if (denied) return denied
+
   try {
     await db.product.delete({
       where: {

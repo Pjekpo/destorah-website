@@ -45,9 +45,9 @@ export const NavBar = () => {
         {/* Desktop Nav */}
         <div className="hidden md:flex gap-6">
           <LinkComponent path={""} color={"#F5B937"} text={"Home"} />
-          <LinkComponent path={""} color={"#F5B937"} text={"About Us"} />
+          <LinkComponent path={"about"} color={"#F5B937"} text={"About Us"} />
           <LinkComponent
-            path={""}
+            path={"contact"}
             color={"#F5B937"}
             text={"Contact Us"}
           />
@@ -105,9 +105,9 @@ export const NavBar = () => {
       >
         <div className="pt-24 px-6 flex flex-col gap-6 text-lg font-medium">
           <LinkComponent path={""} color={"#F5B937"} text={"Home"} />
-          <LinkComponent path={""} color={"#F5B937"} text={"About Us"} />
+          <LinkComponent path={"about"} color={"#F5B937"} text={"About Us"} />
           <LinkComponent
-            path={""}
+            path={"contact"}
             color={"#F5B937"}
             text={"Contact Us"}
           />

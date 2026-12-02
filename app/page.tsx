@@ -27,10 +27,6 @@ function HomePage() {
   useEffect(() => {
     async function fetchProducts() {
       setLoading(true); // Set loading to true when fetching products
-      if (!STORE_ID) {
-        console.error("STORE_ID is not defined in the environment variables.");
-        return;
-      }
       try {
         const result = await getProducts(STORE_ID);
         const products = result?.products;
@@ -83,9 +79,9 @@ function HomePage() {
               className="z-[-1]"
             />
             <div className="flex flex-col md:w-[90%] gap-2 md:gap-4 pl-4 md:pl-12 ">
-              <span className="text-2xl text-center sm:text-left md:text-3xl lg:text-4xl pr-4 sm:pr-0 font-medium lg:w-[40%] text-[#262626]">
+              <h1 className="text-2xl text-center sm:text-left md:text-3xl lg:text-4xl pr-4 sm:pr-0 font-medium lg:w-[40%] text-[#262626]">
                 Taste of Home, Anywhere in the World
-              </span>
+              </h1>
               <span className="text-base w-[85%] text-center sm:text-left md:text-lg  lg:text-lg lg:w-[50%] font-normal text-[#3B3B3B]">
                 Enjoy Authentic Nigerian Food Products, Delivered to Your
                 Doorstep – No Matter Where You Are!
@@ -99,7 +95,7 @@ function HomePage() {
             <div className="flex items-center justify-center w-[50%] absolute right-0 bottom-0">
               <Image
                 src="/foods destorah.png"
-                alt="African food products"
+                alt="Destorah palm oil, dried shrimp and cassava products"
                 width={500}
                 height={300}
                 objectFit="contain"
@@ -151,9 +147,9 @@ function HomePage() {
           <div className="flex w-full h-[1px] bg-[#ffd900d8] absolute bottom-16 lg:bottom-[14%]"></div>
           <div className="flex h-full w-[1px] bg-[#ffd900d8] absolute top-[0%] right-4 sm:right-16 md:right-20"></div>
           <div className="flex h-full w-[1px] bg-[#ffd900d8] absolute top-[0%] left-4 sm:left-16 md:left-20"></div>
-          <span className="font-medium text-2xl sm:text-4xl text-[#FAFAFA] self-start w-fit justify-start absolute top-0 left-[7%] text-left flex p-6 mb-8">
+          <h2 className="font-medium text-2xl sm:text-4xl text-[#FAFAFA] self-start w-fit justify-start absolute top-0 left-[7%] text-left flex p-6 mb-8">
             How Does it Work?
-          </span>
+          </h2>
           <div className="flex sm:px-0 justify-center gap-2 items-center flex-wrap min-h-96">
             <div className="relative flex overflow-hidden justify-center items-center aspect-square w-full sm:w-auto h-64 sm:h-96">
               <span className="flex justify-center items-center aspect-square w-full h-full">
@@ -168,7 +164,7 @@ function HomePage() {
 
               <div className="flex absolute bottom-0 left-0 justify-center items-center aspect-square w-[80%] h-[80%]">
                 <Image
-                  alt=""
+                  alt="Dried shrimp from Destorah Foods"
                   src={"/dried_shrimp_three 1.png"}
                   layout="fill"
                   objectFit="contain"
@@ -178,7 +174,7 @@ function HomePage() {
             </div>
             <div className="relative flex justify-center items-center aspect-square w-[95%] sm:w-auto h-64 sm:h-96">
               <Image
-                alt=""
+                alt="How ordering from Destorah Foods works"
                 src={"/Frame 125.svg"}
                 layout="fill"
                 objectFit="contain"
@@ -199,9 +195,9 @@ function HomePage() {
             />
           </div>
           <div className="flex flex-col justify-center items-center text-center h-[25rem] w-[95%] sm:min-h-80 md:w-[80%] bg-radial-gradient relative px-4">
-            <span className="font-medium text-2xl sm:text-4xl text-[#141414]">
+            <h2 className="font-medium text-2xl sm:text-4xl text-[#141414]">
               Get Nigerian Farm Freshness Today!
-            </span>
+            </h2>
             <span className="font-normal text-base sm:text-lg text-[#3B3B3B] mt-4">
               Farm-fresh food with rich tradition. Delivered to your home,
               wherever that may be.

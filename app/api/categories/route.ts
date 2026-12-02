@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { db } from "@/lib/db"
+import { requireAdmin, categoryCreateSchema } from "@/lib/admin-auth"
 
 export async function GET() {
   try {
@@ -17,11 +18,17 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const denied = requireAdmin(request)
+  if (denied) return denied
+
   try {
-    const json = await request.json()
+    const parsed = categoryCreateSchema.safeParse(await request.json())
+    if (!parsed.success) {
+      return NextResponse.json({ error: "Invalid category data" }, { status: 400 })
+    }
 
     const category = await db.category.create({
-      data: json,
+      data: parsed.data,
     })
 
     return NextResponse.json(category, { status: 201 })
