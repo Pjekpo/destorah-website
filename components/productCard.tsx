@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react"; // Import useEffect
 import { formatCurrency } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -28,6 +29,7 @@ function ProductCard({
   detailedView,
   selectedTab,
 }: ProductCardProps) {
+  const router = useRouter();
   const [addedToCart, setAddedToCart] = useState(false);
   const [showText, setShowText] = useState(false);
   const [quantity, setQuantity] = useState(1);
@@ -50,23 +52,41 @@ function ProductCard({
    setSafeHTML(sanitizedDescription);
   }, [loading, product.description]);
 
-  const handleAddToCart = () => {
-    setShowText(true);
-    setAddedToCart(true);
-    setTimeout(() => setShowText(false), 3000); // Show text for 3 seconds
-
-    // Add item to cart in localStorage
+  // Adds the product to the cart in localStorage. If it is already there,
+  // the quantity is increased instead of adding a second line.
+  const saveToCart = () => {
     const cartData = localStorage.getItem("cartItem");
-    const cart: any[] = cartData ? JSON.parse(cartData) : [];
-    const updatedCart = [...cart, { ...product, quantity }];
-    // localStorage.setItem("cartItem", JSON.stringify(updatedCart));
-    // After modifying the cart
+    let cart: any[] = [];
+    try {
+      cart = cartData ? JSON.parse(cartData) : [];
+    } catch {
+      cart = [];
+    }
+    const existing = cart.find((item) => item.id === product.id);
+    const updatedCart = existing
+      ? cart.map((item) =>
+          item.id === product.id
+            ? { ...item, quantity: (Number(item.quantity) || 1) + quantity }
+            : item
+        )
+      : [...cart, { ...product, quantity }];
     localStorage.setItem("cartItem", JSON.stringify(updatedCart));
     window.dispatchEvent(new Event("storage"));
   };
 
+  const handleAddToCart = () => {
+    setShowText(true);
+    setAddedToCart(true);
+    setTimeout(() => setShowText(false), 3000); // Show text for 3 seconds
+    saveToCart();
+  };
+
   const handleBuyNow = () => {
-    //buy now functionality
+    if (!addedToCart) {
+      saveToCart();
+      setAddedToCart(true);
+    }
+    router.push("/checkout");
   };
 
   const incrementQuantity = () => {

@@ -6,14 +6,8 @@ import { Mockproducts } from "@/components/mockProducts";
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
 // Catalogue shown when the store backend is not configured or not reachable,
-// so the shop never renders empty. The first four mock entries are the unique
-// products; the rest are duplicates. Placeholder reviews are dropped so no
-// invented customer reviews appear on the live site.
-const FALLBACK_PRODUCTS: Product[] = Mockproducts.slice(0, 4).map((p) => ({
-  ...p,
-  category: p.name === "Cassava Paste" ? "Grain & Staple" : p.category,
-  reviews: [],
-}));
+// so the shop never renders empty.
+const FALLBACK_PRODUCTS: Product[] = Mockproducts;
 
 export async function getProducts(
   storeId?: string

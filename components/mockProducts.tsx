@@ -1,201 +1,82 @@
-import { Benefits } from "@/types/product";
 import { Product } from "@/types/product";
-type ProductData = {
-  name: string;
-  description: string;
-  price: string;
-  stock: string;
-  category: string;
-  storeId?: string;
-  imageUrl: string;
-  extra?: Record<string, any>;
-  id: string;
-  benefits: Benefits;
-};
+
+// Destorah's product catalogue. Shown when the store backend is not
+// configured (NEXT_PUBLIC_BACKEND_URL / NEXT_PUBLIC_STORE_ID), which is the
+// live setup. Prices are in Naira.
 export const Mockproducts: Product[] = [
   {
-    id: "1",
-    name: "Cassava Flour",
-    description:
-      "Premium quality cassava flour, Freshly processed, sifted for a smooth texture.",
-    benefits: {
-      items: [
-        "100% Organic: No additives or preservatives.",
-        "Straight from our Nigerian farm to your table.",
-        "Rich Taste, Authentic traditional taste for every meal.",
-      ],
-    },
-    amount: "2kg",
-    price: "5000",
-    imageUrl: "/productCassava 1.png",
-    stock: "25",
-    category: "Grain & Staple",
-    reviews: [
-      { reviewer: "John Doe", review: "Great quality and taste!", rating: 5 },
-      {
-        reviewer: "Jane Smith",
-        review: "Perfect for my recipes.",
-        rating: 4,
-      },
-    ],
-  },
-  {
-    id: "2",
+    id: "palm-oil",
     name: "Palm Oil",
     description:
-      "Premium quality red oil, Freshly processed. No additives or preservatives.",
+      "Pure red palm oil from Nigeria. Rich colour and authentic taste for soups, stews and jollof.",
     benefits: {
       items: [
-        "100% Organic: No additives or preservatives.",
-        "Straight from our Nigerian farm to your table.",
-        "Rich Taste, Authentic traditional taste for every meal.",
+        "Pure red palm oil.",
+        "Bottled for freshness.",
+        "Authentic Nigerian taste.",
       ],
     },
     amount: "1 Litre",
-    price: "4500",
-    imageUrl: "/Palm-Oil-1L 1.png",
+    price: "3500",
+    imageUrl: "/products/palm-oil.webp",
     stock: "30",
     category: "Oil & Condiments",
-    reviews: [
-      { reviewer: "Alice Johnson", review: "Excellent quality!", rating: 5 },
-      { reviewer: "Bob Brown", review: "Very flavorful.", rating: 4 },
-    ],
+    reviews: [],
   },
   {
-    id: "3",
-    name: "Cassava Paste",
+    id: "cassava-dough",
+    name: "Cassava Dough (Fufu)",
     description:
-      "Premium quality cassava flour, Freshly processed, sifted for a smooth texture.",
+      "Ready-to-cook cassava dough for making soft, smooth fufu at home. Keep frozen.",
     benefits: {
       items: [
-        "100% Organic: No additives or preservatives.",
-        "Straight from our Nigerian farm to your table.",
-        "Rich Taste, Authentic traditional taste for every meal.",
+        "Ready to cook.",
+        "Smooth fufu every time.",
+        "Keep frozen.",
       ],
     },
-    amount: "1Kg",
+    amount: "1kg",
+    price: "3000",
+    imageUrl: "/products/cassava-dough.webp",
+    stock: "30",
+    category: "Grain & Staple",
+    reviews: [],
+  },
+  {
+    id: "cassava-chunk",
+    name: "Cassava Chunk",
+    description:
+      "Peeled cassava chunks, cut and packed ready to cook. Keep frozen.",
+    benefits: {
+      items: [
+        "Peeled and cut.",
+        "Ready to cook.",
+        "Keep frozen.",
+      ],
+    },
+    price: "4000",
+    imageUrl: "/products/cassava-chunk.webp",
+    stock: "30",
+    category: "Grain & Staple",
+    reviews: [],
+  },
+  {
+    id: "crayfish",
+    name: "Crayfish",
+    description:
+      "Locally sourced, ground crayfish for soups and stews. Resealable pouch.",
+    benefits: {
+      items: [
+        "Locally sourced.",
+        "Ground and ready to use.",
+        "Resealable pouch.",
+      ],
+    },
+    amount: "150g",
     price: "4500",
-    imageUrl: "/fufu.png",
+    imageUrl: "/products/crayfish.webp",
     stock: "30",
     category: "Seafood & Protein",
-    reviews: [
-      {
-        reviewer: "Charlie Davis",
-        review: "Great texture and taste.",
-        rating: 5,
-      },
-      { reviewer: "Dana Lee", review: "Highly recommend!", rating: 4 },
-    ],
-  },
-  {
-    id: "4",
-    name: "Palm oil",
-    description: "Premium quality Palm Oil, Freshly processed.",
-    benefits: {
-      items: [
-        "100% Organic: No additives or preservatives.",
-        "Straight from our Nigerian farm to your table.",
-        "Rich Taste, Authentic traditional taste for every meal.",
-      ],
-    },
-    amount: "1L",
-    price: "4500",
-    imageUrl: "/palm oil 2.png",
-    stock: "30",
-    category: "Oil & Condiments",
-    reviews: [
-      { reviewer: "Eve Martinez", review: "Fantastic quality!", rating: 5 },
-      { reviewer: "Frank Wilson", review: "Will buy again.", rating: 4 },
-    ],
-  },
-  {
-    id: "5",
-    name: "Cassava Flour",
-    description:
-      "Premium quality cassava flour, Freshly processed, sifted for a smooth texture.",
-    benefits: {
-      items: [
-        "100% Organic: No additives or preservatives.",
-        "Straight from our Nigerian farm to your table.",
-        "Rich Taste, Authentic traditional taste for every meal.",
-      ],
-    },
-    amount: "2kg",
-    price: "5000",
-    imageUrl: "/productCassava 1.png",
-    stock: "25",
-    category: "Grain & Staple",
-    reviews: [
-      { reviewer: "Grace Kim", review: "Excellent product!", rating: 5 },
-      { reviewer: "Henry Clark", review: "Very satisfied.", rating: 4 },
-    ],
-  },
-  {
-    id: "6",
-    name: "Palm Oil",
-    description: "Premium quality Palm oil Freshly processed.",
-    benefits: {
-      items: [
-        "100% Organic: No additives or preservatives.",
-        "Straight from our Nigerian farm to your table.",
-        "Rich Taste, Authentic traditional taste for every meal.",
-      ],
-    },
-    amount: "1 Litre",
-    price: "4500",
-    imageUrl: "/Palm-Oil-1L 1.png",
-    stock: "30",
-    category: "Oil & Condiments",
-    reviews: [
-      {
-        reviewer: "Ivy Scott",
-        review: "Great taste and quality.",
-        rating: 5,
-      },
-      { reviewer: "Jack Turner", review: "Highly recommend.", rating: 4 },
-    ],
-  },
-  {
-    id: "7",
-    name: "Cassava Paste",
-    description:
-      "Premium quality cassava flour, Freshly processed, sifted for a smooth texture.",
-    benefits: {
-      items: [
-        "100% Organic: No additives or preservatives.",
-        "Straight from our Nigerian farm to your table.",
-        "Rich Taste, Authentic traditional taste for every meal.",
-      ],
-    },
-    amount: "1Kg",
-    price: "4500",
-    imageUrl: "/fufu.png",
-    stock: "30",
-    category: "Grain & Staple",
-    reviews: [
-      { reviewer: "Karen Young", review: "Amazing quality!", rating: 5 },
-      { reviewer: "Leo Adams", review: "Will buy again.", rating: 4 },
-    ],
-  },
-  {
-    id: "8",
-    name: "Palm oil",
-    description: "Premium quality cassava red oil, Freshly processed.",
-    benefits: {
-      items: [
-        "100% Organic: No additives or preservatives.",
-        "Straight from our Nigerian farm to your table.",
-        "Rich Taste, Authentic traditional taste for every meal.",
-      ],
-    },
-    amount: "1L",
-    price: "4500",
-    imageUrl: "/palm oil 2.png",
-    stock: "30",
-    category: "Vegetables",
-    reviews: [
-      { reviewer: "Mia Brown", review: "Excellent quality!", rating: 5 },
-      { reviewer: "Noah White", review: "Very flavorful.", rating: 4 },
-    ],
+    reviews: [],
   },
 ];

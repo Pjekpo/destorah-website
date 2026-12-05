@@ -8,12 +8,29 @@ import { motion } from 'framer-motion'
 import { useRouter } from 'next/navigation';
 import { SITE } from '@/lib/site';
 interface CartItem {
-  id: number;
+  id: string;
   name: string;
   price: number;
   quantity: number;
   imageUrl: string;
-  amount: string;
+  amount?: string;
+}
+
+// Prices come from the catalogue as strings, and older carts may hold the
+// same product more than once. Normalise to one line per product.
+function normaliseCart(raw: any[]): CartItem[] {
+  const byId = new Map<string, CartItem>();
+  for (const item of raw) {
+    const id = String(item.id);
+    const quantity = Math.max(1, Number(item.quantity) || 1);
+    const existing = byId.get(id);
+    if (existing) {
+      existing.quantity += quantity;
+    } else {
+      byId.set(id, { ...item, id, quantity, price: Number(item.price) || 0 });
+    }
+  }
+  return Array.from(byId.values());
 }
 
 const CheckoutPage: React.FC = () => {
@@ -25,7 +42,14 @@ const router = useRouter();
     router.back(); // Go back to the previous page
   }
   useEffect(() => {
-    const items = JSON.parse(localStorage.getItem('cartItem') || '[]');
+    let raw: any[] = [];
+    try {
+      raw = JSON.parse(localStorage.getItem('cartItem') || '[]');
+    } catch {
+      raw = [];
+    }
+    const items = normaliseCart(Array.isArray(raw) ? raw : []);
+    localStorage.setItem('cartItem', JSON.stringify(items));
     setCartItems(items);
     calculateSubtotal(items);
   }, []);
@@ -35,7 +59,7 @@ const router = useRouter();
     setSubtotal(total);
   };
 
-  const updateQuantity = (id: number, newQuantity: number) => {
+  const updateQuantity = (id: string, newQuantity: number) => {
     if (newQuantity < 1) return;
     const updatedItems = cartItems.map(item =>
       item.id === id ? { ...item, quantity: newQuantity } : item
@@ -45,24 +69,27 @@ const router = useRouter();
     calculateSubtotal(updatedItems);
   };
 
-  const removeItem = (id: number) => {
+  const removeItem = (id: string) => {
     const updatedItems = cartItems.filter(item => item.id !== id);
     setCartItems(updatedItems);
     localStorage.setItem('cartItem', JSON.stringify(updatedItems));
+    window.dispatchEvent(new Event('storage'));
     calculateSubtotal(updatedItems);
   };
 
+  // Opens a WhatsApp chat with Destorah, pre-filled with the customer's
+  // order and an availability question, ready for them to send.
   const handleCheckout = () => {
     const lines = cartItems.map(
       (item) =>
         `- ${item.name}${item.amount ? ` (${item.amount})` : ''} x${item.quantity}: ${formatCurrency(item.price * item.quantity)}`
     );
     const message = [
-      'Hello Destorah Foods, I would like to order:',
+      'Hi Destorah Foods, are these still available?',
+      '',
       ...lines,
+      '',
       `Subtotal: ${formatCurrency(subtotal)}`,
-      `Shipping: ${formatCurrency(shippingCharge)}`,
-      `Total: ${formatCurrency(subtotal + shippingCharge)}`,
     ].join('\n');
 
     if (SITE.whatsapp) {
@@ -136,7 +163,7 @@ const router = useRouter();
                   <div className="flex flex-col justify-start items-start gap-2 pr-4">
                     <p className="text-lg font-medium">{`${item.name}`}</p>
                     <p className="text-lg font-medium text-[#416422]">
-                      {formatCurrency(item.price.toFixed(2))}
+                      {formatCurrency(item.price)}
                     </p>
                   </div>
                   <div className="flex items-center gap-0 rounded-sm border border-[#CCCCCC] pt-0">
