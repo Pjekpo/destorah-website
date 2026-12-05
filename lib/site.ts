@@ -12,7 +12,7 @@ export const SITE = {
   },
   phone: "+2348098240090",
   whatsapp: "2348098240090", // digits only, international format
-  email: "destorahservices@gmail.com",
+  email: "destorahfoods@gmail.com",
   rcNumber: "", // CAC registration number
   socials: {
     facebook: "https://www.facebook.com/share/1FaT5DELoe/",
